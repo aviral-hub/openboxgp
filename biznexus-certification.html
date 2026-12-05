@@ -12,7 +12,8 @@
       darkMode: 'class'
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <!-- Browser-native standard ISO QR Code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -142,7 +143,7 @@
         BizNexus 2026 Business Model Certification
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement to receive a unique <strong>Credential ID</strong>, live verification URL, and official certificate.
+        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement to receive a unique <strong>Credential ID</strong>, scannable QR code, and official certificate.
       </p>
 
       <!-- Live Logo Strip in Exact Order: IIC -> DMIMS -> ED Cell -->
@@ -305,7 +306,7 @@
             </div>
             <h3 class="text-lg font-extrabold mb-1">Certificate Preview Locked</h3>
             <p class="text-xs text-slate-200 max-w-md">
-              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock your Credential ID, live verification URL, and PNG download.
+              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock your Credential ID, scannable QR code, and PNG download.
             </p>
           </div>
         </div>
@@ -387,7 +388,7 @@
         Verify BizNexus 2026 Certificate
       </h1>
       <p class="text-xs sm:text-sm text-[var(--muted)] mb-6">
-        Enter a Credential ID (e.g., <code class="font-mono text-amber-600 dark:text-amber-400">BNX-2026-XXXXXX</code>) or open a participant's verification link to confirm issuance and inspect venture details.
+        Enter a Credential ID (e.g., <code class="font-mono text-amber-600 dark:text-amber-400">BNX-2026-XXXXXX</code>) or scan the QR code on any certificate to confirm issuance and inspect venture details.
       </p>
 
       <form onsubmit="handleManualVerifySearch(event)" class="flex flex-col sm:flex-row gap-2.5">
@@ -608,14 +609,15 @@
       };
     }
 
+    // Compact payload keeps QR matrix low-density and fast to scan on any camera
     function buildVerificationUrl(data) {
       const payload = {
-        id: data.id,
-        n: data.name,
-        t: data.teamName,
-        p: data.purpose,
-        s: data.problem,
-        dt: data.issueDate
+        i: data.id,
+        n: data.name.slice(0, 60),
+        t: data.teamName.slice(0, 60),
+        p: data.purpose.slice(0, 140),
+        s: data.problem.slice(0, 140),
+        d: data.issueDate
       };
       const jsonStr = JSON.stringify(payload);
       const encoded = btoa(unescape(encodeURIComponent(jsonStr)))
@@ -624,7 +626,7 @@
         .replace(/=+$/, "");
 
       const pageBase = window.location.origin + window.location.pathname;
-      return `${pageBase}?verify=1&id=${encodeURIComponent(data.id)}&d=${encoded}`;
+      return `${pageBase}?v=1&d=${encoded}`;
     }
 
     function decodeToken(token) {
@@ -634,12 +636,12 @@
         const jsonStr = decodeURIComponent(escape(atob(base64)));
         const obj = JSON.parse(jsonStr);
         return {
-          id: obj.id,
+          id: obj.i || obj.id,
           name: obj.n,
           teamName: obj.t,
           purpose: obj.p,
           problem: obj.s,
-          issueDate: obj.dt
+          issueDate: obj.d || obj.dt
         };
       } catch (e) {
         return null;
@@ -663,67 +665,37 @@
         `#BizNexus2026 #IICDMIMS #EDCellDMIMS #DMIMS #StartupIndia #BusinessModel #Entrepreneurship #OpenboxGrowthPartner`;
     }
 
-    function generateQrIntoCanvas(url) {
-      return new Promise(resolve => {
-        qrCanvas.width = 160;
-        qrCanvas.height = 160;
-        const qctx = qrCanvas.getContext("2d");
-        qctx.fillStyle = "#FFFFFF";
-        qctx.fillRect(0, 0, 160, 160);
-
-        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-          window.QRCode.toCanvas(
-            qrCanvas,
-            url,
-            { width: 160, margin: 1, color: { dark: "#0F2942", light: "#FFFFFF" } },
-            err => {
-              if (err) drawDeterministicQrFallback(qctx, url, 160);
-              resolve();
-            }
-          );
-        } else {
-          drawDeterministicQrFallback(qctx, url, 160);
-          resolve();
-        }
-      });
-    }
-
-    function drawDeterministicQrFallback(qctx, text, size) {
-      const cells = 21;
-      const cellSize = Math.floor(size / cells);
-      const offset = Math.floor((size - cells * cellSize) / 2);
-
+    // Standard ISO/IEC 18004 QR Code Renderer with crisp quiet zone
+    function generateScannableQr(url) {
+      const size = 240;
+      qrCanvas.width = size;
+      qrCanvas.height = size;
+      const qctx = qrCanvas.getContext("2d");
       qctx.fillStyle = "#FFFFFF";
       qctx.fillRect(0, 0, size, size);
-      qctx.fillStyle = "#0F2942";
 
-      const drawFinder = (gx, gy) => {
-        qctx.fillRect(offset + gx * cellSize, offset + gy * cellSize, cellSize * 7, cellSize * 7);
-        qctx.fillStyle = "#FFFFFF";
-        qctx.fillRect(offset + (gx + 1) * cellSize, offset + (gy + 1) * cellSize, cellSize * 5, cellSize * 5);
-        qctx.fillStyle = "#0F2942";
-        qctx.fillRect(offset + (gx + 2) * cellSize, offset + (gy + 2) * cellSize, cellSize * 3, cellSize * 3);
-      };
-      drawFinder(0, 0);
-      drawFinder(cells - 7, 0);
-      drawFinder(0, cells - 7);
+      if (typeof window.qrcode === "function") {
+        const qr = window.qrcode(0, "L"); // Auto-version, Low ECC for widest module spacing
+        qr.addData(url);
+        qr.make();
 
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
+        const moduleCount = qr.getModuleCount();
+        const quietZone = 3; // 3-module white border required by phone scanners
+        const totalModules = moduleCount + quietZone * 2;
+        const cellSize = Math.floor(size / totalModules);
+        const offset = Math.floor((size - cellSize * totalModules) / 2);
 
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          const inTopLeft = r < 8 && c < 8;
-          const inTopRight = r < 8 && c >= cells - 8;
-          const inBottomLeft = r >= cells - 8 && c < 8;
-          if (inTopLeft || inTopRight || inBottomLeft) continue;
-
-          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 31 + c * 17)) & 1;
-          if (bit === 1) {
-            qctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+        qctx.fillStyle = "#000000"; // Pure black gives highest camera contrast
+        for (let r = 0; r < moduleCount; r++) {
+          for (let c = 0; c < moduleCount; c++) {
+            if (qr.isDark(r, c)) {
+              qctx.fillRect(
+                offset + (c + quietZone) * cellSize,
+                offset + (r + quietZone) * cellSize,
+                cellSize,
+                cellSize
+              );
+            }
           }
         }
       }
@@ -797,14 +769,14 @@
       });
     }
 
-    async function renderCertificate() {
+    function renderCertificate() {
       const data = getFormValues();
       const verifyUrl = buildVerificationUrl(data);
       document.getElementById("hidden-verification-url").value = verifyUrl;
       document.getElementById("shareable-verify-url").value = verifyUrl;
       updateLinkedInCaption(data, verifyUrl);
 
-      await generateQrIntoCanvas(verifyUrl);
+      generateScannableQr(verifyUrl);
       paintCertificateCanvas("certificate-canvas", data, true);
     }
 
@@ -892,24 +864,30 @@
       const summaryText =
         `In recognition of developing and presenting a validated startup business model for BizNexus 2026 ` +
         `focused on "${data.purpose}" — addressing the core problem: "${data.problem}".`;
-      wrapCenterText(ctx, summaryText, W / 2, 536, 960, 29, 4);
+      wrapCenterText(ctx, summaryText, W / 2, 536, 940, 29, 4);
 
       // Credential ID & Issue Date Line
       ctx.fillStyle = "#475569";
       ctx.font = "800 13px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText(
         `CREDENTIAL ID: ${data.id}   •   ISSUED ON: ${data.issueDate.toUpperCase()}   •   SCAN QR TO VERIFY`,
-        W / 2,
-        686
+        W / 2 - 40,
+        690
       );
 
+      // Large, sharp, scannable QR Code (114x114px with crisp border)
       if (includeQr && qrCanvas && qrCanvas.width > 0) {
+        const qrSize = 114;
+        const qrX = W - 196;
+        const qrY = 596;
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(W - 165, 616, 86, 86);
-        ctx.strokeStyle = "#CBD5E1";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(W - 165, 616, 86, 86);
-        ctx.drawImage(qrCanvas, W - 162, 619, 80, 80);
+        ctx.fillRect(qrX, qrY, qrSize, qrSize);
+        ctx.strokeStyle = "#94A3B8";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+        ctx.imageSmoothingEnabled = false; // Keeps QR module edges razor-sharp for phone cameras
+        ctx.drawImage(qrCanvas, qrX + 3, qrY + 3, qrSize - 6, qrSize - 6);
+        ctx.imageSmoothingEnabled = true;
       }
 
       // 8. THREE OFFICIAL SIGNATORY BLOCKS — ENLARGED SIGNATURES
@@ -1026,7 +1004,7 @@
         if (response.ok) {
           isUnlocked = true;
           saveToLocalRegistry(data, verifyUrl);
-          await renderCertificate();
+          renderCertificate();
 
           document.getElementById("cert-lock-overlay").classList.add("hidden");
           document.getElementById("verification-share-box").classList.remove("hidden");
@@ -1040,7 +1018,7 @@
           statusBanner.className =
             "p-3.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30";
           statusBanner.innerHTML =
-            `✓ Issued! Credential ID <strong>${data.id}</strong> is now active. Copy your verification link on the right or explore <a href="https://openboxgrowth.vercel.app/course.html" target="_blank" class="underline font-extrabold">free skill courses here →</a>`;
+            `✓ Issued! Credential ID <strong>${data.id}</strong> is now active. Scan the QR code or copy your verification link on the right!`;
           statusBanner.classList.remove("hidden");
         } else {
           const respData = await response.json();
@@ -1061,11 +1039,11 @@
       }
     });
 
-    async function openCurrentVerificationView() {
+    function openCurrentVerificationView() {
       const data = getFormValues();
       switchMode("verify");
       document.getElementById("search-cred-input").value = data.id;
-      await displayVerificationResult(data);
+      displayVerificationResult(data);
     }
 
     function lookupCertificate(credId, token) {
@@ -1086,14 +1064,14 @@
       return null;
     }
 
-    async function handleManualVerifySearch(e) {
+    function handleManualVerifySearch(e) {
       e.preventDefault();
       const idVal = document.getElementById("search-cred-input").value.trim().toUpperCase();
       const record = lookupCertificate(idVal, null);
-      await displayVerificationResult(record);
+      displayVerificationResult(record);
     }
 
-    async function displayVerificationResult(record) {
+    function displayVerificationResult(record) {
       const validBox = document.getElementById("result-valid");
       const invalidBox = document.getElementById("result-invalid");
 
@@ -1115,7 +1093,7 @@
       document.getElementById("v-problem").textContent = record.problem;
 
       const verifyUrl = buildVerificationUrl(record);
-      await generateQrIntoCanvas(verifyUrl);
+      generateScannableQr(verifyUrl);
       paintCertificateCanvas("verify-canvas", record, true);
     }
 
@@ -1151,9 +1129,9 @@
       alert("LinkedIn caption with Verification Link & @IIC DMIMS, @ED Cell DMIMS, @DMIMS mentions copied!");
     }
 
-    preloadAssets(async () => {
+    preloadAssets(() => {
       const params = new URLSearchParams(window.location.search);
-      const isVerifyQuery = params.get("verify") === "1" || params.has("id") || params.has("d");
+      const isVerifyQuery = params.get("v") === "1" || params.get("verify") === "1" || params.has("id") || params.has("d");
 
       if (isVerifyQuery) {
         switchMode("verify");
@@ -1161,9 +1139,9 @@
         const urlToken = params.get("d");
         if (urlId) document.getElementById("search-cred-input").value = urlId;
         const record = lookupCertificate(urlId, urlToken);
-        await displayVerificationResult(record);
+        displayVerificationResult(record);
       } else {
-        await renderCertificate();
+        renderCertificate();
       }
     });
   </script>
