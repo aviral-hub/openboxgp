@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BizNexus 2026 — Business Model Certification | IIC &amp; ED Cell DMIMS</title>
-  <meta name="description" content="Submit your BizNexus 2026 startup business model, team details, and problem statement to earn your official IIC DMIMS &amp; ED Cell DMIMS Business Model Certificate." />
+  <title>BizNexus 2026 — Business Model Certification &amp; Verification | IIC &amp; ED Cell DMIMS</title>
+  <meta name="description" content="Submit your BizNexus 2026 startup business model, team details, and problem statement to earn and verify your official IIC DMIMS &amp; ED Cell DMIMS Business Model Certificate." />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +20,7 @@
 
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -34,33 +39,64 @@
     .heading-font {
       font-family: 'Space Grotesk', sans-serif;
     }
+    /* High-contrast input enforcement for both Light & Dark themes */
+    .portal-input {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+    }
+    .portal-input::placeholder {
+      color: #64748b;
+    }
+    html.dark .portal-input {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+    }
+    html.dark .portal-input::placeholder {
+      color: #94a3b8;
+    }
+    .portal-input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-200 selection:bg-amber-500 selection:text-slate-950">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[var(--card)]/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[var(--card)]/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <button onclick="switchMode('issue')" class="flex items-center gap-3 text-left cursor-pointer">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-white font-extrabold flex items-center justify-center text-sm shadow-md">
           BNX
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none heading-font">BIZNEXUS 2026</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none heading-font text-[var(--text)]">BIZNEXUS 2026</span>
           <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
             IIC DMIMS &amp; ED Cell DMIMS
           </span>
         </div>
-      </div>
+      </button>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <a
-          href="verify.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="nav-issue-btn"
+          onclick="switchMode('issue')"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-600 text-white shadow-sm cursor-pointer transition"
         >
-          <i class="fa-solid fa-shield-check"></i>
-          <span>Verify Certificate</span>
-        </a>
+          <i class="fa-solid fa-award mr-1"></i> Issue Certificate
+        </button>
+
+        <button
+          id="nav-verify-btn"
+          onclick="switchMode('verify')"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white cursor-pointer transition"
+        >
+          <i class="fa-solid fa-shield-check mr-1"></i> Verify Certificate
+        </button>
+
         <a
           href="https://openboxgrowth.vercel.app/course.html"
           target="_blank"
@@ -70,39 +106,44 @@
           <i class="fa-solid fa-graduation-cap"></i>
           <span>Free Courses &amp; Certificates</span>
         </a>
+
         <a
           href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20need%20help%20with%20my%20BizNexus%202026%20Business%20Model%20Certification."
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600/25 transition"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600/25 transition"
+          title="WhatsApp Helpline"
         >
           <i class="fa-brands fa-whatsapp text-sm"></i>
-          <span class="hidden sm:inline">Helpline</span>
         </a>
+
         <button
-          onclick="document.documentElement.classList.toggle('dark')"
-          class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer"
-          title="Toggle Theme"
+          onclick="toggleTheme()"
+          class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-[var(--text)] cursor-pointer"
+          title="Switch Light / Dark Mode"
         >
-          <i class="fa-solid fa-circle-half-stroke"></i>
+          <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+          <i class="fa-solid fa-moon dark:hidden text-slate-700"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CERTIFICATE ISSUANCE PORTAL                                   -->
+  <!-- ===================================================================== -->
+  <main id="issue-view" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
     <!-- HERO & INSTITUTION LOGOS BAR -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 mb-4">
         Institution's Innovation Council (IIC) &amp; Entrepreneurship Development (ED) Cell
       </div>
-      <h1 class="heading-font text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+      <h1 class="heading-font text-3xl sm:text-5xl font-bold tracking-tight mb-3 text-[var(--text)]">
         BizNexus 2026 Business Model Certification
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement to receive a unique <strong>Credential ID</strong>, shareable verification URL, and official certificate.
+        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement to receive a unique <strong>Credential ID</strong>, live verification URL, and official certificate.
       </p>
 
       <!-- Live Logo Strip in Exact Order: IIC -> DMIMS -> ED Cell -->
@@ -125,7 +166,7 @@
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-400">
               Step 01 • Verified Pitch Submission
             </span>
-            <h2 class="text-xl font-extrabold tracking-tight mt-0.5">Submit Business Model Details</h2>
+            <h2 class="text-xl font-extrabold tracking-tight mt-0.5 text-[var(--text)]">Submit Business Model Details</h2>
           </div>
 
           <form id="biznexus-form" action="https://formspree.io/f/xdaaggvw" method="POST" class="space-y-4">
@@ -134,64 +175,64 @@
             <input type="hidden" name="verification_url" id="hidden-verification-url" />
 
             <div>
-              <label for="participant_name" class="block text-xs font-extrabold mb-1.5">Participant Full Name *</label>
+              <label for="participant_name" class="block text-xs font-extrabold mb-1.5 text-[var(--text)]">Participant Full Name *</label>
               <input
                 id="participant_name"
                 name="participant_name"
                 type="text"
                 required
                 placeholder="e.g., Aviral Pathak"
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-amber-500"
+                class="portal-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label for="email" class="block text-xs font-extrabold mb-1.5">Email Address *</label>
+                <label for="email" class="block text-xs font-extrabold mb-1.5 text-[var(--text)]">Email Address *</label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   required
                   placeholder="you@example.com"
-                  class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-amber-500"
+                  class="portal-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold"
                 />
               </div>
 
               <div>
-                <label for="team_name" class="block text-xs font-extrabold mb-1.5">Team / Startup Name *</label>
+                <label for="team_name" class="block text-xs font-extrabold mb-1.5 text-[var(--text)]">Team / Startup Name *</label>
                 <input
                   id="team_name"
                   name="team_name"
                   type="text"
                   required
                   placeholder="e.g., Team KisanSetu"
-                  class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-amber-500"
+                  class="portal-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold"
                 />
               </div>
             </div>
 
             <div>
-              <label for="business_model_purpose" class="block text-xs font-extrabold mb-1.5">Business Model Purpose &amp; Value Proposition *</label>
+              <label for="business_model_purpose" class="block text-xs font-extrabold mb-1.5 text-[var(--text)]">Business Model Purpose &amp; Value Proposition *</label>
               <textarea
                 id="business_model_purpose"
                 name="business_model_purpose"
                 rows="3"
                 required
                 placeholder="Explain what your business model delivers, target customers, and how it creates sustainable revenue..."
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-amber-500"
+                class="portal-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold"
               ></textarea>
             </div>
 
             <div>
-              <label for="problem_solved" class="block text-xs font-extrabold mb-1.5">Core Problem Solved *</label>
+              <label for="problem_solved" class="block text-xs font-extrabold mb-1.5 text-[var(--text)]">Core Problem Solved *</label>
               <textarea
                 id="problem_solved"
                 name="problem_solved"
                 rows="3"
                 required
                 placeholder="Describe the specific real-world market problem or inefficiency your startup solves..."
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-amber-500"
+                class="portal-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold"
               ></textarea>
             </div>
 
@@ -214,7 +255,7 @@
           <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-blue-600 text-white mb-2.5">
             Openbox Growth Partner • 100% Free Access
           </span>
-          <h3 class="text-lg font-extrabold tracking-tight mb-1.5">
+          <h3 class="text-lg font-extrabold tracking-tight mb-1.5 text-[var(--text)]">
             Want More Free Certificates &amp; Task Internships?
           </h3>
           <p class="text-xs text-[var(--muted)] leading-relaxed mb-4">
@@ -239,7 +280,7 @@
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               Step 02 • Official Verified Credential
             </span>
-            <h2 class="text-xl font-extrabold tracking-tight mt-0.5">BizNexus 2026 Certificate</h2>
+            <h2 class="text-xl font-extrabold tracking-tight mt-0.5 text-[var(--text)]">BizNexus 2026 Certificate</h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -259,13 +300,13 @@
           <canvas id="certificate-canvas" width="1400" height="990" class="w-full h-auto block"></canvas>
 
           <!-- Locked Overlay before Formspree submission -->
-          <div id="cert-lock-overlay" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-6 text-white">
+          <div id="cert-lock-overlay" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-6 text-white">
             <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg font-extrabold mb-3 shadow-lg">
               <i class="fa-solid fa-award"></i>
             </div>
             <h3 class="text-lg font-extrabold mb-1">Certificate Preview Locked</h3>
             <p class="text-xs text-slate-200 max-w-md">
-              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock your Credential ID, shareable verification URL, and PNG download.
+              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock your Credential ID, live verification URL, and PNG download.
             </p>
           </div>
         </div>
@@ -274,7 +315,7 @@
         <div id="verification-share-box" class="hidden mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-              <i class="fa-solid fa-certificate mr-1"></i> Permanent Certificate Verification Link (ID: <span id="display-cred-id"></span>)
+              <i class="fa-solid fa-certificate mr-1"></i> Permanent Verification Link (ID: <span id="display-cred-id"></span>)
             </span>
             <div class="flex items-center gap-2">
               <button
@@ -283,26 +324,24 @@
               >
                 Copy Verify Link
               </button>
-              <a
-                id="open-verify-page-btn"
-                href="verify.html"
-                target="_blank"
-                class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-[11px] font-extrabold hover:opacity-90 transition"
+              <button
+                onclick="openCurrentVerificationView()"
+                class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white/15 text-white text-[11px] font-extrabold hover:opacity-90 cursor-pointer transition"
               >
-                Open Verify Page ↗
-              </a>
+                Test Verify Page ↗
+              </button>
             </div>
           </div>
           <input
             id="shareable-verify-url"
             type="text"
             readonly
-            class="w-full px-3 py-2 rounded-lg text-[11px] font-mono bg-white dark:bg-slate-950/60 border border-emerald-500/30 text-[var(--text)] select-all"
+            class="portal-input w-full px-3 py-2 rounded-lg text-[11px] font-mono select-all"
           />
         </div>
 
         <!-- LinkedIn Share Caption -->
-        <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+        <div class="mt-4 p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               <i class="fa-brands fa-linkedin mr-1"></i> LinkedIn Post Caption (Mentions &amp; Tags Included)
@@ -337,6 +376,140 @@
     </div>
   </main>
 
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: BUILT-IN CERTIFICATE VERIFICATION PAGE (NEVER 404s)           -->
+  <!-- ===================================================================== -->
+  <section id="verify-view" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="max-w-2xl mx-auto text-center mb-10">
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-3">
+        Official Authenticity Check
+      </span>
+      <h1 class="heading-font text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-[var(--text)]">
+        Verify BizNexus 2026 Certificate
+      </h1>
+      <p class="text-xs sm:text-sm text-[var(--muted)] mb-6">
+        Enter a Credential ID (e.g., <code class="font-mono text-amber-600 dark:text-amber-400">BNX-2026-XXXXXX</code>) or open a participant's verification link to confirm issuance and inspect venture details.
+      </p>
+
+      <form onsubmit="handleManualVerifySearch(event)" class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="search-cred-input"
+          type="text"
+          required
+          placeholder="Paste Credential ID (e.g., BNX-2026-A1B2C3)"
+          class="portal-input flex-1 px-4 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold uppercase"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition shadow-lg shadow-emerald-600/20"
+        >
+          <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Verify ID
+        </button>
+      </form>
+    </div>
+
+    <!-- VERIFICATION RESULT: VALID -->
+    <div id="result-valid" class="hidden space-y-6">
+      <div class="p-6 sm:p-8 rounded-2xl bg-[var(--card)] border-2 border-emerald-500/40 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200 dark:border-white/10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                Authentic &amp; Verified Credential
+              </span>
+              <h2 id="v-id-heading" class="text-xl sm:text-2xl font-extrabold font-mono tracking-tight text-[var(--text)]"></h2>
+            </div>
+          </div>
+
+          <button
+            onclick="downloadVerifiedPNG()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:opacity-90 text-white text-xs font-extrabold cursor-pointer transition"
+          >
+            <i class="fa-solid fa-download mr-1.5"></i> Download Verified Certificate PNG
+          </button>
+        </div>
+
+        <!-- Detailed Metadata Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-1">Issued To</p>
+            <p id="v-name" class="text-base font-extrabold text-[var(--text)]"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-1">Startup / Venture Team</p>
+            <p id="v-team" class="text-base font-extrabold text-amber-600 dark:text-amber-400"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-1">Date of Issuance</p>
+            <p id="v-date" class="text-base font-extrabold text-[var(--text)]"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-1">Business Model Purpose</p>
+            <p id="v-purpose" class="text-xs sm:text-sm leading-relaxed font-medium text-[var(--text)]"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-1">Core Problem Solved</p>
+            <p id="v-problem" class="text-xs sm:text-sm leading-relaxed font-medium text-[var(--text)]"></p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs font-semibold text-[var(--muted)] mb-6">
+          <strong class="text-[var(--text)]">Issuing Authorities:</strong>
+          Dr. Vaishali Rahate (Director, DMIMS) • Prof. Imran Khan (ED Convenor, DMIMS) • Prof. Vishwadeep Mankar (IIC Convenor, DMIMS) — Datta Meghe Institute of Management Studies, Nagpur.
+        </div>
+
+        <!-- Rendered Verified Certificate Preview -->
+        <div class="w-full overflow-hidden rounded-xl border border-slate-300 bg-[#FAF8F3] shadow-sm">
+          <canvas id="verify-canvas" width="1400" height="990" class="w-full h-auto block"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFICATION RESULT: NOT FOUND -->
+    <div id="result-invalid" class="hidden max-w-xl mx-auto p-6 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-rose-600 dark:text-rose-400 mb-1">Credential Not Found</h3>
+      <p class="text-xs text-[var(--muted)] leading-relaxed mb-4">
+        No certificate matched that Credential ID. Please ask the certificate holder to share their full verification URL or double-check the ID (<code class="font-mono">BNX-2026-XXXXXX</code>).
+      </p>
+      <button
+        onclick="switchMode('issue')"
+        class="inline-block px-4 py-2 rounded-xl bg-slate-900 dark:bg-white/15 text-white text-xs font-extrabold cursor-pointer"
+      >
+        Issue a New Certificate →
+      </button>
+    </div>
+
+    <!-- DIVERSION BANNER TO OPENBOX FREE COURSES -->
+    <div class="mt-10 p-6 rounded-2xl bg-gradient-to-r from-blue-600/15 via-[var(--card)] to-indigo-600/15 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+          Openbox Growth Partner
+        </span>
+        <h3 class="text-base sm:text-lg font-extrabold text-[var(--text)]">Explore Free Courses &amp; Task-Based Internships</h3>
+        <p class="text-xs text-[var(--muted)]">
+          Earn verified certificates in Software Engineering, Python, Quantitative Finance, AI Automation &amp; Growth Marketing.
+        </p>
+      </div>
+      <a
+        href="https://openboxgrowth.vercel.app/course.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-md transition text-center"
+      >
+        Explore Free Courses →
+      </a>
+    </div>
+  </section>
+
   <!-- FLOATING WHATSAPP HELPLINE -->
   <a
     href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20need%20help%20with%20BizNexus%202026%20Business%20Model%20Certification."
@@ -352,6 +525,9 @@
   <script>
     const REGISTRY_KEY = "biznexus_issued_registry_v1";
 
+    // Optional: Add permanently approved IDs from your Formspree emails here for ID-only search
+    const GLOBAL_APPROVED_CERTIFICATES = {};
+
     const ASSET_PATHS = {
       iic: "iic-logo.png",               // 1st Logo (Left): Institution's Innovation Council
       dmims: "dmims-logo.png",           // 2nd Logo (Center): DMIMS Nagpur
@@ -363,6 +539,7 @@
 
     const loadedImages = {};
     let isUnlocked = false;
+    let currentVerifiedRecord = null;
     let qrCanvas = document.createElement("canvas");
 
     const credentialId =
@@ -376,10 +553,33 @@
     document.getElementById("hidden-credential-id").value = credentialId;
     document.getElementById("display-cred-id").textContent = credentialId;
 
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+    }
+
+    function switchMode(mode) {
+      const issueView = document.getElementById("issue-view");
+      const verifyView = document.getElementById("verify-view");
+      const issueBtn = document.getElementById("nav-issue-btn");
+      const verifyBtn = document.getElementById("nav-verify-btn");
+
+      if (mode === "verify") {
+        issueView.classList.add("hidden");
+        verifyView.classList.remove("hidden");
+        verifyBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm cursor-pointer transition";
+        issueBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-600/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-600 hover:text-white cursor-pointer transition";
+      } else {
+        verifyView.classList.add("hidden");
+        issueView.classList.remove("hidden");
+        issueBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-600 text-white shadow-sm cursor-pointer transition";
+        verifyBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white cursor-pointer transition";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function preloadAssets(callback) {
       const keys = Object.keys(ASSET_PATHS);
       let remaining = keys.length;
-
       keys.forEach(key => {
         const img = new Image();
         img.crossOrigin = "anonymous";
@@ -411,7 +611,7 @@
       };
     }
 
-    // Encode certificate payload into a portable, URL-safe base64 token so verify.html works on any device
+    // Self-contained URL pointing back to THIS exact deployed page with ?verify=1&id=...&d=...
     function buildVerificationUrl(data) {
       const payload = {
         id: data.id,
@@ -427,16 +627,32 @@
         .replace(/\//g, "_")
         .replace(/=+$/, "");
 
-      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
-      return `${baseUrl}verify.html?id=${encodeURIComponent(data.id)}&d=${encoded}`;
+      const pageBase = window.location.origin + window.location.pathname;
+      return `${pageBase}?verify=1&id=${encodeURIComponent(data.id)}&d=${encoded}`;
+    }
+
+    function decodeToken(token) {
+      try {
+        let base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+        while (base64.length % 4) base64 += "=";
+        const jsonStr = decodeURIComponent(escape(atob(base64)));
+        const obj = JSON.parse(jsonStr);
+        return {
+          id: obj.id,
+          name: obj.n,
+          teamName: obj.t,
+          purpose: obj.p,
+          problem: obj.s,
+          issueDate: obj.dt
+        };
+      } catch (e) {
+        return null;
+      }
     }
 
     function saveToLocalRegistry(data, verifyUrl) {
       const registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || "{}");
-      registry[data.id] = {
-        ...data,
-        verifyUrl
-      };
+      registry[data.id] = { ...data, verifyUrl };
       localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry));
     }
 
@@ -503,10 +719,7 @@
     }
 
     function drawReferenceBorder(ctx, W, H) {
-      const m1 = 36;
-      const m2 = 46;
-      const notch = 26;
-
+      const m1 = 36, m2 = 46, notch = 26;
       ctx.strokeStyle = "#1E293B";
       ctx.lineWidth = 3;
       ctx.strokeRect(m1, m1, W - m1 * 2, H - m1 * 2);
@@ -515,13 +728,7 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(m2, m2, W - m2 * 2, H - m2 * 2);
 
-      const corners = [
-        [m1, m1],
-        [W - m1 - notch, m1],
-        [m1, H - m1 - notch],
-        [W - m1 - notch, H - m1 - notch]
-      ];
-      corners.forEach(([x, y]) => {
+      [[m1, m1], [W - m1 - notch, m1], [m1, H - m1 - notch], [W - m1 - notch, H - m1 - notch]].forEach(([x, y]) => {
         ctx.strokeStyle = "#1E293B";
         ctx.lineWidth = 2.2;
         ctx.strokeRect(x, y, notch, notch);
@@ -533,25 +740,25 @@
       const verifyUrl = buildVerificationUrl(data);
       document.getElementById("hidden-verification-url").value = verifyUrl;
       document.getElementById("shareable-verify-url").value = verifyUrl;
-      document.getElementById("open-verify-page-btn").href = verifyUrl;
       updateLinkedInCaption(data, verifyUrl);
 
       if (window.QRCode) {
         QRCode.toCanvas(qrCanvas, verifyUrl, { width: 96, margin: 1 }, () => {
-          paintCanvas(data);
+          paintCertificateCanvas("certificate-canvas", data, true);
         });
       } else {
-        paintCanvas(data);
+        paintCertificateCanvas("certificate-canvas", data, true);
       }
     }
 
-    function paintCanvas(data) {
-      const canvas = document.getElementById("certificate-canvas");
+    function paintCertificateCanvas(canvasId, data, includeQr) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const W = canvas.width;
       const H = canvas.height;
 
-      // 1. Warm Cream Paper Background
+      // 1. Cream Paper Background
       ctx.fillStyle = "#FAF8F3";
       ctx.fillRect(0, 0, W, H);
 
@@ -560,11 +767,9 @@
 
       // 3. TOP LOGO ROW — ORDER: 1st IIC (Left) -> 2nd DMIMS (Center) -> 3rd ED CELL (Right)
       const logoY = 66;
-
       if (loadedImages.iic) {
         const aspect = loadedImages.iic.width / loadedImages.iic.height;
-        const h = 88;
-        const w = Math.min(h * aspect, 260);
+        const h = 88, w = Math.min(h * aspect, 260);
         ctx.drawImage(loadedImages.iic, 175, logoY, w, h);
       } else {
         drawLogoPlaceholder(ctx, 175, logoY + 14, 210, 56, "IIC DMIMS");
@@ -572,8 +777,7 @@
 
       if (loadedImages.dmims) {
         const aspect = loadedImages.dmims.width / loadedImages.dmims.height;
-        const h = 82;
-        const w = Math.min(h * aspect, 440);
+        const h = 82, w = Math.min(h * aspect, 440);
         ctx.drawImage(loadedImages.dmims, W / 2 - w / 2 + 10, logoY + 4, w, h);
       } else {
         drawLogoPlaceholder(ctx, W / 2 - 170, logoY + 14, 340, 56, "DMIMS NAGPUR");
@@ -581,8 +785,7 @@
 
       if (loadedImages.edcell) {
         const aspect = loadedImages.edcell.width / loadedImages.edcell.height;
-        const h = 92;
-        const w = h * aspect;
+        const h = 92, w = h * aspect;
         ctx.drawImage(loadedImages.edcell, W - 285, logoY - 2, w, h);
       } else {
         drawLogoPlaceholder(ctx, W - 295, logoY + 14, 120, 56, "ED CELL");
@@ -638,13 +841,12 @@
       ctx.fillStyle = "#475569";
       ctx.font = "800 13px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText(
-        `CREDENTIAL ID: ${data.id}   •   ISSUED ON: ${data.issueDate.toUpperCase()}   •   VERIFY ONLINE AT: /verify.html`,
+        `CREDENTIAL ID: ${data.id}   •   ISSUED ON: ${data.issueDate.toUpperCase()}   •   SCAN QR TO VERIFY`,
         W / 2,
         692
       );
 
-      // Scannable QR Code in Bottom-Right Corner above IIC Signatory
-      if (qrCanvas && qrCanvas.width > 0) {
+      if (includeQr && qrCanvas && qrCanvas.width > 0) {
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(W - 165, 622, 86, 86);
         ctx.strokeStyle = "#CBD5E1";
@@ -679,8 +881,7 @@
       signatories.forEach(sig => {
         if (sig.img) {
           const aspect = sig.img.width / sig.img.height;
-          const sh = 54;
-          const sw = Math.min(sh * aspect, 210);
+          const sh = 54, sw = Math.min(sh * aspect, 210);
           ctx.drawImage(sig.img, sig.x - sw / 2, signLineY - sh - 6, sw, sh);
         }
 
@@ -716,9 +917,7 @@
 
     function wrapCenterText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
       const words = text.split(" ");
-      let line = "";
-      let currentY = y;
-      let count = 1;
+      let line = "", currentY = y, count = 1;
       for (let i = 0; i < words.length; i++) {
         const testLine = line + words[i] + " ";
         if (ctx.measureText(testLine).width > maxWidth && i > 0) {
@@ -763,9 +962,7 @@
         const response = await fetch(form.action, {
           method: form.method,
           body: formData,
-          headers: {
-            Accept: "application/json"
-          }
+          headers: { Accept: "application/json" }
         });
 
         if (response.ok) {
@@ -785,7 +982,7 @@
           statusBanner.className =
             "p-3.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30";
           statusBanner.innerHTML =
-            `✓ Issued! Credential ID <strong>${data.id}</strong> is now live. Copy your verification link on the right or explore <a href="https://openboxgrowth.vercel.app/course.html" target="_blank" class="underline font-extrabold">free skill courses here →</a>`;
+            `✓ Issued! Credential ID <strong>${data.id}</strong> is now active. Copy your verification link on the right or explore <a href="https://openboxgrowth.vercel.app/course.html" target="_blank" class="underline font-extrabold">free skill courses here →</a>`;
           statusBanner.classList.remove("hidden");
         } else {
           const respData = await response.json();
@@ -806,6 +1003,69 @@
       }
     });
 
+    function openCurrentVerificationView() {
+      const data = getFormValues();
+      switchMode("verify");
+      document.getElementById("search-cred-input").value = data.id;
+      displayVerificationResult(data);
+    }
+
+    function lookupCertificate(credId, token) {
+      const cleanId = (credId || "").trim().toUpperCase();
+      if (token) {
+        const decoded = decodeToken(token);
+        if (decoded && (!cleanId || decoded.id.toUpperCase() === cleanId)) {
+          return decoded;
+        }
+      }
+      if (cleanId && GLOBAL_APPROVED_CERTIFICATES[cleanId]) {
+        return GLOBAL_APPROVED_CERTIFICATES[cleanId];
+      }
+      const localReg = JSON.parse(localStorage.getItem(REGISTRY_KEY) || "{}");
+      if (cleanId && localReg[cleanId]) {
+        return localReg[cleanId];
+      }
+      return null;
+    }
+
+    function handleManualVerifySearch(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("search-cred-input").value.trim().toUpperCase();
+      const record = lookupCertificate(idVal, null);
+      displayVerificationResult(record);
+    }
+
+    function displayVerificationResult(record) {
+      const validBox = document.getElementById("result-valid");
+      const invalidBox = document.getElementById("result-invalid");
+
+      if (!record) {
+        validBox.classList.add("hidden");
+        invalidBox.classList.remove("hidden");
+        return;
+      }
+
+      currentVerifiedRecord = record;
+      invalidBox.classList.add("hidden");
+      validBox.classList.remove("hidden");
+
+      document.getElementById("v-id-heading").textContent = record.id;
+      document.getElementById("v-name").textContent = record.name;
+      document.getElementById("v-team").textContent = record.teamName;
+      document.getElementById("v-date").textContent = record.issueDate;
+      document.getElementById("v-purpose").textContent = record.purpose;
+      document.getElementById("v-problem").textContent = record.problem;
+
+      const verifyUrl = buildVerificationUrl(record);
+      if (window.QRCode) {
+        QRCode.toCanvas(qrCanvas, verifyUrl, { width: 96, margin: 1 }, () => {
+          paintCertificateCanvas("verify-canvas", record, true);
+        });
+      } else {
+        paintCertificateCanvas("verify-canvas", record, true);
+      }
+    }
+
     function downloadCertificatePNG() {
       if (!isUnlocked) return;
       const data = getFormValues();
@@ -813,6 +1073,15 @@
       const canvas = document.getElementById("certificate-canvas");
       const link = document.createElement("a");
       link.download = `BizNexus-2026-Certificate-${safeTeam}.png`;
+      link.href = canvas.toDataURL("image/png", 1.0);
+      link.click();
+    }
+
+    function downloadVerifiedPNG() {
+      if (!currentVerifiedRecord) return;
+      const canvas = document.getElementById("verify-canvas");
+      const link = document.createElement("a");
+      link.download = `Verified-Certificate-${currentVerifiedRecord.id}.png`;
       link.href = canvas.toDataURL("image/png", 1.0);
       link.click();
     }
@@ -829,8 +1098,21 @@
       alert("LinkedIn caption with Verification Link & @IIC DMIMS, @ED Cell DMIMS, @DMIMS mentions copied!");
     }
 
+    // Check if opened via verification link (?verify=1 or ?id=... or ?d=...)
     preloadAssets(() => {
-      renderCertificate();
+      const params = new URLSearchParams(window.location.search);
+      const isVerifyQuery = params.get("verify") === "1" || params.has("id") || params.has("d");
+
+      if (isVerifyQuery) {
+        switchMode("verify");
+        const urlId = params.get("id");
+        const urlToken = params.get("d");
+        if (urlId) document.getElementById("search-cred-input").value = urlId;
+        const record = lookupCertificate(urlId, urlToken);
+        displayVerificationResult(record);
+      } else {
+        renderCertificate();
+      }
     });
   </script>
 </body>
