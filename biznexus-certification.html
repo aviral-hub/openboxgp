@@ -325,9 +325,9 @@
       iic: "iic-logo.png",               // 1st Logo (Left): Institution's Innovation Council
       dmims: "dmims-logo.png",           // 2nd Logo (Center): DMIMS Nagpur
       edcell: "edcell-logo.png",         // 3rd Logo (Right): ED Cell DMIMS
-      signIic: "sign-iic.png",           // Optional Signature 1: Prof. Vishwadeep Mankar
-      signEd: "sign-ed.png",             // Optional Signature 2: Prof. Imran Khan
-      signDirector: "sign-director.png"  // Optional Signature 3: Dr. Vaishali Rahate
+      signDirector: "sign-director.png", // 1st Signature (Left): Dr. Vaishali Rahate
+      signEd: "sign-ed.png",             // 2nd Signature (Center): Prof. Imran Khan
+      signIic: "sign-iic.png"            // 3rd Signature (Right): Prof. Vishwadeep Mankar
     };
 
     const loadedImages = {};
@@ -373,20 +373,18 @@
       const captionEl = document.getElementById("linkedin-caption-text");
       captionEl.textContent =
         `Excited to share that our team "${data.teamName}" has earned the official BizNexus 2026 Business Model Certification for "${data.purpose}"! 🚀\n\n` +
-        `Grateful to @IIC DMIMS, @ED Cell DMIMS, and @Datta Meghe Institute of Management Studies (DMIMS) for fostering startup innovation and entrepreneurship.\n\n` +
+        `A heartfelt thank you to @IIC DMIMS, @ED Cell DMIMS, and @Datta Meghe Institute of Management Studies (DMIMS) for fostering startup innovation and entrepreneurship.\n\n` +
         `🏅 Credential ID: ${credentialId} | BizNexus Portal: https://iicdmims.vercel.app/Biznexus.html\n` +
         `🎓 Explore Free Skill Courses & Certificates: https://openboxgrowth.vercel.app/\n\n` +
         `#BizNexus2026 #IICDMIMS #EDCellDMIMS #DMIMS #StartupIndia #BusinessModel #Entrepreneurship #OpenboxGrowthPartner`;
     }
 
-    // Draw vector glowing lightbulb matching the reference certificate aesthetic
     function drawIdeaLightbulb(ctx, cx, cy, scale, angleRad) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(angleRad);
       ctx.scale(scale, scale);
 
-      // Sunburst rays around bulb
       ctx.strokeStyle = "#EAB308";
       ctx.lineWidth = 4.5;
       ctx.lineCap = "round";
@@ -398,7 +396,6 @@
         ctx.stroke();
       });
 
-      // Yellow glass bulb body
       ctx.fillStyle = "#FACC15";
       ctx.beginPath();
       ctx.arc(0, -12, 42, Math.PI * 0.8, Math.PI * 0.2, false);
@@ -408,7 +405,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Inner filament loops
       ctx.strokeStyle = "#FEF9C3";
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -420,7 +416,6 @@
       ctx.lineTo(8, 36);
       ctx.stroke();
 
-      // Grey screw base
       ctx.fillStyle = "#94A3B8";
       ctx.beginPath();
       ctx.roundRect(-18, 38, 36, 9, 4);
@@ -435,23 +430,19 @@
       ctx.restore();
     }
 
-    // Draw double frame with stepped square corners matching reference image
     function drawReferenceBorder(ctx, W, H) {
-      const m1 = 36; // Outer navy border margin
-      const m2 = 46; // Inner gold border margin
+      const m1 = 36;
+      const m2 = 46;
       const notch = 26;
 
-      // Outer Navy Frame with corner notches
       ctx.strokeStyle = "#1E293B";
       ctx.lineWidth = 3;
       ctx.strokeRect(m1, m1, W - m1 * 2, H - m1 * 2);
 
-      // Inner Gold Frame
       ctx.strokeStyle = "#C5A059";
       ctx.lineWidth = 2;
       ctx.strokeRect(m2, m2, W - m2 * 2, H - m2 * 2);
 
-      // Stepped corner squares (Top-Left, Top-Right, Bottom-Left, Bottom-Right)
       const corners = [
         [m1, m1],
         [W - m1 - notch, m1],
@@ -471,8 +462,8 @@
 
       const canvas = document.getElementById("certificate-canvas");
       const ctx = canvas.getContext("2d");
-      const W = canvas.width;   // 1400
-      const H = canvas.height;  // 990
+      const W = canvas.width;
+      const H = canvas.height;
 
       const issueDate = new Date().toLocaleDateString("en-US", {
         year: "numeric",
@@ -480,17 +471,16 @@
         day: "numeric"
       });
 
-      // 1. Warm Ivory/Cream Certificate Paper Background (matches reference)
+      // 1. Cream Paper Background
       ctx.fillStyle = "#FAF8F3";
       ctx.fillRect(0, 0, W, H);
 
       // 2. Corner-Notched Double Border Frame
       drawReferenceBorder(ctx, W, H);
 
-      // 3. TOP LOGO ROW — EXACT ORDER: 1st IIC (Left) -> 2nd DMIMS (Center) -> 3rd ED CELL (Right)
+      // 3. TOP LOGO ROW — ORDER: 1st IIC (Left) -> 2nd DMIMS (Center) -> 3rd ED CELL (Right)
       const logoY = 66;
 
-      // 1st Logo (Left): IIC
       if (loadedImages.iic) {
         const aspect = loadedImages.iic.width / loadedImages.iic.height;
         const h = 88;
@@ -500,7 +490,6 @@
         drawLogoPlaceholder(ctx, 175, logoY + 14, 210, 56, "IIC DMIMS");
       }
 
-      // 2nd Logo (Center): DMIMS
       if (loadedImages.dmims) {
         const aspect = loadedImages.dmims.width / loadedImages.dmims.height;
         const h = 82;
@@ -510,7 +499,6 @@
         drawLogoPlaceholder(ctx, W / 2 - 170, logoY + 14, 340, 56, "DMIMS NAGPUR");
       }
 
-      // 3rd Logo (Right): ED Cell
       if (loadedImages.edcell) {
         const aspect = loadedImages.edcell.width / loadedImages.edcell.height;
         const h = 92;
@@ -520,11 +508,11 @@
         drawLogoPlaceholder(ctx, W - 295, logoY + 14, 120, 56, "ED CELL");
       }
 
-      // 4. Decorative Lightbulbs matching reference positions
-      drawIdeaLightbulb(ctx, 1100, 265, 0.72, 0.25); // Upper-right next to CERTIFICATE
-      drawIdeaLightbulb(ctx, 155, 455, 1.35, -0.22); // Larger left lightbulb
+      // 4. Decorative Lightbulbs
+      drawIdeaLightbulb(ctx, 1100, 265, 0.72, 0.25);
+      drawIdeaLightbulb(ctx, 155, 455, 1.35, -0.22);
 
-      // 5. MAIN HEADING: "CERTIFICATE" + "OF BUSINESS MODEL INNOVATION"
+      // 5. MAIN HEADING
       ctx.textAlign = "center";
       ctx.fillStyle = "#0F2942";
       ctx.font = "700 84px 'Cinzel', Georgia, 'Times New Roman', serif";
@@ -539,12 +527,10 @@
       ctx.font = "500 25px Georgia, 'Times New Roman', serif";
       ctx.fillText("This certificate is proudly presented to:", W / 2, 376);
 
-      // Recipient Name
       ctx.fillStyle = "#0F2942";
       ctx.font = "italic 700 50px 'Playfair Display', Georgia, serif";
       ctx.fillText(data.name, W / 2, 442);
 
-      // Gold horizontal signature-style line under name (matches reference)
       ctx.strokeStyle = "#C5A059";
       ctx.lineWidth = 2.2;
       ctx.beginPath();
@@ -552,7 +538,7 @@
       ctx.lineTo(W - 140, 458);
       ctx.stroke();
 
-      // 7. Team Name + Business Model Purpose & Problem Solved Content (No "Winner" text)
+      // 7. Team Name + Business Model Purpose & Problem Solved Content
       ctx.fillStyle = "#B8892D";
       ctx.font = "800 17px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText(
@@ -561,7 +547,6 @@
         494
       );
 
-      // Business Model Purpose & Problem Solved Block
       ctx.fillStyle = "#1E293B";
       ctx.font = "600 19px Georgia, 'Times New Roman', serif";
       const summaryText =
@@ -569,7 +554,6 @@
         `focused on "${data.purpose}" — addressing the core problem: "${data.problem}".`;
       wrapCenterText(ctx, summaryText, W / 2, 536, 980, 29, 4);
 
-      // Credential ID & Issue Date Metadata Line
       ctx.fillStyle = "#64748B";
       ctx.font = "700 13px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText(
@@ -578,14 +562,14 @@
         694
       );
 
-      // 8. THREE OFFICIAL SIGNATORY BLOCKS AT BOTTOM (Matching Reference Layout)
+      // 8. THREE OFFICIAL SIGNATORY BLOCKS — SEQUENCE: DIRECTOR MA'AM -> ED CONVENOR -> IIC CONVENOR
       const signLineY = 835;
       const signatories = [
         {
           x: 280,
-          name: "PROF. VISHWADEEP MANKAR",
-          role: "IIC CONVENOR, DMIMS",
-          img: loadedImages.signIic
+          name: "DR. VAISHALI RAHATE",
+          role: "DIRECTOR, DMIMS",
+          img: loadedImages.signDirector
         },
         {
           x: W / 2,
@@ -595,14 +579,13 @@
         },
         {
           x: W - 280,
-          name: "DR. VAISHALI RAHATE",
-          role: "DIRECTOR, DMIMS",
-          img: loadedImages.signDirector
+          name: "PROF. VISHWADEEP MANKAR",
+          role: "IIC CONVENOR, DMIMS",
+          img: loadedImages.signIic
         }
       ];
 
       signatories.forEach(sig => {
-        // Draw uploaded signature image if available in repo
         if (sig.img) {
           const aspect = sig.img.width / sig.img.height;
           const sh = 54;
@@ -610,7 +593,6 @@
           ctx.drawImage(sig.img, sig.x - sw / 2, signLineY - sh - 6, sw, sh);
         }
 
-        // Gold horizontal signature line
         ctx.strokeStyle = "#C5A059";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
@@ -618,7 +600,6 @@
         ctx.lineTo(sig.x + 145, signLineY);
         ctx.stroke();
 
-        // Signatory Name & Title
         ctx.textAlign = "center";
         ctx.fillStyle = "#0F2942";
         ctx.font = "800 17px 'Plus Jakarta Sans', Arial, sans-serif";
@@ -665,14 +646,10 @@
       ctx.fillText(line.trim(), x, currentY);
     }
 
-    // Live preview updates as user types
     ["participant_name", "email", "team_name", "business_model_purpose", "problem_solved"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderCertificate);
     });
 
-    // =========================================================================
-    // FORMSPREE VANILLA JS AJAX SUBMISSION (https://formspree.io/f/xdaaggvw)
-    // =========================================================================
     const form = document.getElementById("biznexus-form");
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
