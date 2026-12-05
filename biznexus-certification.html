@@ -39,7 +39,6 @@
     .heading-font {
       font-family: 'Space Grotesk', sans-serif;
     }
-    /* High-contrast input enforcement for both Light & Dark themes */
     .portal-input {
       background-color: #ffffff;
       color: #0f172a;
@@ -377,7 +376,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: BUILT-IN CERTIFICATE VERIFICATION PAGE (NEVER 404s)           -->
+  <!-- VIEW 2: BUILT-IN CERTIFICATE VERIFICATION PAGE                        -->
   <!-- ===================================================================== -->
   <section id="verify-view" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10">
     <div class="max-w-2xl mx-auto text-center mb-10">
@@ -524,8 +523,6 @@
 
   <script>
     const REGISTRY_KEY = "biznexus_issued_registry_v1";
-
-    // Optional: Add permanently approved IDs from your Formspree emails here for ID-only search
     const GLOBAL_APPROVED_CERTIFICATES = {};
 
     const ASSET_PATHS = {
@@ -611,7 +608,6 @@
       };
     }
 
-    // Self-contained URL pointing back to THIS exact deployed page with ?verify=1&id=...&d=...
     function buildVerificationUrl(data) {
       const payload = {
         id: data.id,
@@ -843,20 +839,20 @@
       ctx.fillText(
         `CREDENTIAL ID: ${data.id}   •   ISSUED ON: ${data.issueDate.toUpperCase()}   •   SCAN QR TO VERIFY`,
         W / 2,
-        692
+        686
       );
 
       if (includeQr && qrCanvas && qrCanvas.width > 0) {
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(W - 165, 622, 86, 86);
+        ctx.fillRect(W - 165, 616, 86, 86);
         ctx.strokeStyle = "#CBD5E1";
         ctx.lineWidth = 1;
-        ctx.strokeRect(W - 165, 622, 86, 86);
-        ctx.drawImage(qrCanvas, W - 162, 625, 80, 80);
+        ctx.strokeRect(W - 165, 616, 86, 86);
+        ctx.drawImage(qrCanvas, W - 162, 619, 80, 80);
       }
 
-      // 8. THREE OFFICIAL SIGNATORY BLOCKS — SEQUENCE: DIRECTOR MA'AM -> ED CONVENOR -> IIC CONVENOR
-      const signLineY = 835;
+      // 8. THREE OFFICIAL SIGNATORY BLOCKS — ENLARGED SIGNATURES
+      const signLineY = 855;
       const signatories = [
         {
           x: 280,
@@ -881,7 +877,8 @@
       signatories.forEach(sig => {
         if (sig.img) {
           const aspect = sig.img.width / sig.img.height;
-          const sh = 54, sw = Math.min(sh * aspect, 210);
+          const sh = 95;
+          const sw = Math.min(sh * aspect, 275);
           ctx.drawImage(sig.img, sig.x - sw / 2, signLineY - sh - 6, sw, sh);
         }
 
@@ -1098,7 +1095,6 @@
       alert("LinkedIn caption with Verification Link & @IIC DMIMS, @ED Cell DMIMS, @DMIMS mentions copied!");
     }
 
-    // Check if opened via verification link (?verify=1 or ?id=... or ?d=...)
     preloadAssets(() => {
       const params = new URLSearchParams(window.location.search);
       const isVerifyQuery = params.get("verify") === "1" || params.has("id") || params.has("d");
