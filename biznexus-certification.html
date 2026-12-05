@@ -12,7 +12,6 @@
       darkMode: 'class'
     };
   </script>
-  <!-- Browser-native standard ISO QR Code generator -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -150,7 +149,7 @@
       <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-6 px-6 py-3 rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-sm">
         <img src="iic-logo.png" alt="Institution's Innovation Council (IIC)" class="h-10 object-contain" onerror="this.style.display='none'" />
         <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
-        <img src="dmims-logo.png" alt="DMIMS Nagpur" class="h-10 object-contain" onerror="this.style.display='none'" />
+        <img src="dmims-logo.png" alt="DMIMS Nagpur" class="h-11 object-contain" onerror="this.style.display='none'" />
         <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
         <img src="edcell-logo.png" alt="ED Cell DMIMS" class="h-10 object-contain" onerror="this.style.display='none'" />
       </div>
@@ -609,7 +608,6 @@
       };
     }
 
-    // Compact payload keeps QR matrix low-density and fast to scan on any camera
     function buildVerificationUrl(data) {
       const payload = {
         i: data.id,
@@ -665,7 +663,6 @@
         `#BizNexus2026 #IICDMIMS #EDCellDMIMS #DMIMS #StartupIndia #BusinessModel #Entrepreneurship #OpenboxGrowthPartner`;
     }
 
-    // Standard ISO/IEC 18004 QR Code Renderer with crisp quiet zone
     function generateScannableQr(url) {
       const size = 240;
       qrCanvas.width = size;
@@ -675,17 +672,17 @@
       qctx.fillRect(0, 0, size, size);
 
       if (typeof window.qrcode === "function") {
-        const qr = window.qrcode(0, "L"); // Auto-version, Low ECC for widest module spacing
+        const qr = window.qrcode(0, "L");
         qr.addData(url);
         qr.make();
 
         const moduleCount = qr.getModuleCount();
-        const quietZone = 3; // 3-module white border required by phone scanners
+        const quietZone = 3;
         const totalModules = moduleCount + quietZone * 2;
         const cellSize = Math.floor(size / totalModules);
         const offset = Math.floor((size - cellSize * totalModules) / 2);
 
-        qctx.fillStyle = "#000000"; // Pure black gives highest camera contrast
+        qctx.fillStyle = "#000000";
         for (let r = 0; r < moduleCount; r++) {
           for (let c = 0; c < moduleCount; c++) {
             if (qr.isDark(r, c)) {
@@ -794,30 +791,34 @@
       // 2. Corner-Notched Double Border Frame
       drawReferenceBorder(ctx, W, H);
 
-      // 3. TOP LOGO ROW — ORDER: 1st IIC (Left) -> 2nd DMIMS (Center) -> 3rd ED CELL (Right)
-      const logoY = 66;
+      // 3. TOP LOGO ROW — ORDER: 1st IIC (Left) -> 2nd DMIMS (Center, Enlarged) -> 3rd ED CELL (Right)
+      const logoY = 60;
+
       if (loadedImages.iic) {
         const aspect = loadedImages.iic.width / loadedImages.iic.height;
-        const h = 88, w = Math.min(h * aspect, 260);
-        ctx.drawImage(loadedImages.iic, 175, logoY, w, h);
+        const h = 84;
+        const w = Math.min(h * aspect, 230);
+        ctx.drawImage(loadedImages.iic, 125, logoY + 12, w, h);
       } else {
-        drawLogoPlaceholder(ctx, 175, logoY + 14, 210, 56, "IIC DMIMS");
+        drawLogoPlaceholder(ctx, 125, logoY + 24, 195, 54, "IIC DMIMS");
       }
 
       if (loadedImages.dmims) {
         const aspect = loadedImages.dmims.width / loadedImages.dmims.height;
-        const h = 82, w = Math.min(h * aspect, 440);
-        ctx.drawImage(loadedImages.dmims, W / 2 - w / 2 + 10, logoY + 4, w, h);
+        const h = 112;
+        const w = Math.min(h * aspect, 540);
+        ctx.drawImage(loadedImages.dmims, W / 2 - w / 2, logoY, w, h);
       } else {
-        drawLogoPlaceholder(ctx, W / 2 - 170, logoY + 14, 340, 56, "DMIMS NAGPUR");
+        drawLogoPlaceholder(ctx, W / 2 - 230, logoY + 22, 460, 62, "DMIMS NAGPUR");
       }
 
       if (loadedImages.edcell) {
         const aspect = loadedImages.edcell.width / loadedImages.edcell.height;
-        const h = 92, w = h * aspect;
-        ctx.drawImage(loadedImages.edcell, W - 285, logoY - 2, w, h);
+        const h = 88;
+        const w = h * aspect;
+        ctx.drawImage(loadedImages.edcell, W - 265, logoY + 10, w, h);
       } else {
-        drawLogoPlaceholder(ctx, W - 295, logoY + 14, 120, 56, "ED CELL");
+        drawLogoPlaceholder(ctx, W - 275, logoY + 24, 115, 54, "ED CELL");
       }
 
       // 4. Decorative Lightbulbs
@@ -875,7 +876,6 @@
         690
       );
 
-      // Large, sharp, scannable QR Code (114x114px with crisp border)
       if (includeQr && qrCanvas && qrCanvas.width > 0) {
         const qrSize = 114;
         const qrX = W - 196;
@@ -885,7 +885,7 @@
         ctx.strokeStyle = "#94A3B8";
         ctx.lineWidth = 1.5;
         ctx.strokeRect(qrX, qrY, qrSize, qrSize);
-        ctx.imageSmoothingEnabled = false; // Keeps QR module edges razor-sharp for phone cameras
+        ctx.imageSmoothingEnabled = false;
         ctx.drawImage(qrCanvas, qrX + 3, qrY + 3, qrSize - 6, qrSize - 6);
         ctx.imageSmoothingEnabled = true;
       }
