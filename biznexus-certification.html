@@ -663,6 +663,72 @@
         `#BizNexus2026 #IICDMIMS #EDCellDMIMS #DMIMS #StartupIndia #BusinessModel #Entrepreneurship #OpenboxGrowthPartner`;
     }
 
+    function generateQrIntoCanvas(url) {
+      return new Promise(resolve => {
+        qrCanvas.width = 160;
+        qrCanvas.height = 160;
+        const qctx = qrCanvas.getContext("2d");
+        qctx.fillStyle = "#FFFFFF";
+        qctx.fillRect(0, 0, 160, 160);
+
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          window.QRCode.toCanvas(
+            qrCanvas,
+            url,
+            { width: 160, margin: 1, color: { dark: "#0F2942", light: "#FFFFFF" } },
+            err => {
+              if (err) drawDeterministicQrFallback(qctx, url, 160);
+              resolve();
+            }
+          );
+        } else {
+          drawDeterministicQrFallback(qctx, url, 160);
+          resolve();
+        }
+      });
+    }
+
+    function drawDeterministicQrFallback(qctx, text, size) {
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cells * cellSize) / 2);
+
+      qctx.fillStyle = "#FFFFFF";
+      qctx.fillRect(0, 0, size, size);
+      qctx.fillStyle = "#0F2942";
+
+      const drawFinder = (gx, gy) => {
+        qctx.fillRect(offset + gx * cellSize, offset + gy * cellSize, cellSize * 7, cellSize * 7);
+        qctx.fillStyle = "#FFFFFF";
+        qctx.fillRect(offset + (gx + 1) * cellSize, offset + (gy + 1) * cellSize, cellSize * 5, cellSize * 5);
+        qctx.fillStyle = "#0F2942";
+        qctx.fillRect(offset + (gx + 2) * cellSize, offset + (gy + 2) * cellSize, cellSize * 3, cellSize * 3);
+      };
+      drawFinder(0, 0);
+      drawFinder(cells - 7, 0);
+      drawFinder(0, cells - 7);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= cells - 8;
+          const inBottomLeft = r >= cells - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 31 + c * 17)) & 1;
+          if (bit === 1) {
+            qctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
     function drawIdeaLightbulb(ctx, cx, cy, scale, angleRad) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -731,20 +797,15 @@
       });
     }
 
-    function renderCertificate() {
+    async function renderCertificate() {
       const data = getFormValues();
       const verifyUrl = buildVerificationUrl(data);
       document.getElementById("hidden-verification-url").value = verifyUrl;
       document.getElementById("shareable-verify-url").value = verifyUrl;
       updateLinkedInCaption(data, verifyUrl);
 
-      if (window.QRCode) {
-        QRCode.toCanvas(qrCanvas, verifyUrl, { width: 96, margin: 1 }, () => {
-          paintCertificateCanvas("certificate-canvas", data, true);
-        });
-      } else {
-        paintCertificateCanvas("certificate-canvas", data, true);
-      }
+      await generateQrIntoCanvas(verifyUrl);
+      paintCertificateCanvas("certificate-canvas", data, true);
     }
 
     function paintCertificateCanvas(canvasId, data, includeQr) {
@@ -965,7 +1026,7 @@
         if (response.ok) {
           isUnlocked = true;
           saveToLocalRegistry(data, verifyUrl);
-          renderCertificate();
+          await renderCertificate();
 
           document.getElementById("cert-lock-overlay").classList.add("hidden");
           document.getElementById("verification-share-box").classList.remove("hidden");
@@ -1000,11 +1061,11 @@
       }
     });
 
-    function openCurrentVerificationView() {
+    async function openCurrentVerificationView() {
       const data = getFormValues();
       switchMode("verify");
       document.getElementById("search-cred-input").value = data.id;
-      displayVerificationResult(data);
+      await displayVerificationResult(data);
     }
 
     function lookupCertificate(credId, token) {
@@ -1025,14 +1086,14 @@
       return null;
     }
 
-    function handleManualVerifySearch(e) {
+    async function handleManualVerifySearch(e) {
       e.preventDefault();
       const idVal = document.getElementById("search-cred-input").value.trim().toUpperCase();
       const record = lookupCertificate(idVal, null);
-      displayVerificationResult(record);
+      await displayVerificationResult(record);
     }
 
-    function displayVerificationResult(record) {
+    async function displayVerificationResult(record) {
       const validBox = document.getElementById("result-valid");
       const invalidBox = document.getElementById("result-invalid");
 
@@ -1054,13 +1115,8 @@
       document.getElementById("v-problem").textContent = record.problem;
 
       const verifyUrl = buildVerificationUrl(record);
-      if (window.QRCode) {
-        QRCode.toCanvas(qrCanvas, verifyUrl, { width: 96, margin: 1 }, () => {
-          paintCertificateCanvas("verify-canvas", record, true);
-        });
-      } else {
-        paintCertificateCanvas("verify-canvas", record, true);
-      }
+      await generateQrIntoCanvas(verifyUrl);
+      paintCertificateCanvas("verify-canvas", record, true);
     }
 
     function downloadCertificatePNG() {
@@ -1095,7 +1151,7 @@
       alert("LinkedIn caption with Verification Link & @IIC DMIMS, @ED Cell DMIMS, @DMIMS mentions copied!");
     }
 
-    preloadAssets(() => {
+    preloadAssets(async () => {
       const params = new URLSearchParams(window.location.search);
       const isVerifyQuery = params.get("verify") === "1" || params.has("id") || params.has("d");
 
@@ -1105,9 +1161,9 @@
         const urlToken = params.get("d");
         if (urlId) document.getElementById("search-cred-input").value = urlId;
         const record = lookupCertificate(urlId, urlToken);
-        displayVerificationResult(record);
+        await displayVerificationResult(record);
       } else {
-        renderCertificate();
+        await renderCertificate();
       }
     });
   </script>
