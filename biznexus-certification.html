@@ -7,6 +7,7 @@
   <meta name="description" content="Submit your BizNexus 2026 startup business model, team details, and problem statement to earn your official IIC DMIMS &amp; ED Cell DMIMS Business Model Certificate." />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,6 +55,13 @@
 
       <div class="flex flex-wrap items-center gap-2.5">
         <a
+          href="verify.html"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+        >
+          <i class="fa-solid fa-shield-check"></i>
+          <span>Verify Certificate</span>
+        </a>
+        <a
           href="https://openboxgrowth.vercel.app/course.html"
           target="_blank"
           rel="noopener noreferrer"
@@ -61,14 +69,6 @@
         >
           <i class="fa-solid fa-graduation-cap"></i>
           <span>Free Courses &amp; Certificates</span>
-        </a>
-        <a
-          href="https://iicdmims.vercel.app/Biznexus.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:border-amber-500 transition"
-        >
-          BizNexus Portal ↗
         </a>
         <a
           href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20need%20help%20with%20my%20BizNexus%202026%20Business%20Model%20Certification."
@@ -93,7 +93,7 @@
   <!-- MAIN CONTENT -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
-    <!-- HERO & INSTITUTION LOGOS BAR (IIC -> DMIMS -> ED CELL) -->
+    <!-- HERO & INSTITUTION LOGOS BAR -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 mb-4">
         Institution's Innovation Council (IIC) &amp; Entrepreneurship Development (ED) Cell
@@ -102,7 +102,7 @@
         BizNexus 2026 Business Model Certification
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement below to log your official entry and generate your verified credential.
+        Datta Meghe Institute of Management Studies (DMIMS), Nagpur. Submit your venture's business model purpose and problem statement to receive a unique <strong>Credential ID</strong>, shareable verification URL, and official certificate.
       </p>
 
       <!-- Live Logo Strip in Exact Order: IIC -> DMIMS -> ED Cell -->
@@ -131,6 +131,7 @@
           <form id="biznexus-form" action="https://formspree.io/f/xdaaggvw" method="POST" class="space-y-4">
             <input type="hidden" name="_subject" value="New BizNexus 2026 Business Model Certification Submission" />
             <input type="hidden" name="credential_id" id="hidden-credential-id" />
+            <input type="hidden" name="verification_url" id="hidden-verification-url" />
 
             <div>
               <label for="participant_name" class="block text-xs font-extrabold mb-1.5">Participant Full Name *</label>
@@ -202,7 +203,7 @@
               type="submit"
               class="w-full py-3.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold tracking-wide shadow-lg shadow-amber-600/20 cursor-pointer transition flex items-center justify-center gap-2"
             >
-              <span>Submit &amp; Unlock Official Certificate</span>
+              <span>Submit &amp; Generate Verified Certificate</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
           </form>
@@ -231,7 +232,7 @@
         </div>
       </div>
 
-      <!-- RIGHT 7 COLS: CERTIFICATE PREVIEW & LINKEDIN SHARE BOX -->
+      <!-- RIGHT 7 COLS: CERTIFICATE PREVIEW & SHAREABLE VERIFICATION URL -->
       <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-200 dark:border-white/10">
           <div>
@@ -264,13 +265,44 @@
             </div>
             <h3 class="text-lg font-extrabold mb-1">Certificate Preview Locked</h3>
             <p class="text-xs text-slate-200 max-w-md">
-              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock and download your high-resolution certificate.
+              Fill out and submit your Name, Email, Team Name, Business Model Purpose, and Problem Solved on the left to unlock your Credential ID, shareable verification URL, and PNG download.
             </p>
           </div>
         </div>
 
-        <!-- LinkedIn Share Caption with IIC DMIMS, ED Cell DMIMS & DMIMS Mentions -->
-        <div class="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+        <!-- SHAREABLE VERIFICATION LINK BOX (UNLOCKED AFTER SUBMIT) -->
+        <div id="verification-share-box" class="hidden mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <i class="fa-solid fa-certificate mr-1"></i> Permanent Certificate Verification Link (ID: <span id="display-cred-id"></span>)
+            </span>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="copyVerificationLink()"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer transition"
+              >
+                Copy Verify Link
+              </button>
+              <a
+                id="open-verify-page-btn"
+                href="verify.html"
+                target="_blank"
+                class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-[11px] font-extrabold hover:opacity-90 transition"
+              >
+                Open Verify Page ↗
+              </a>
+            </div>
+          </div>
+          <input
+            id="shareable-verify-url"
+            type="text"
+            readonly
+            class="w-full px-3 py-2 rounded-lg text-[11px] font-mono bg-white dark:bg-slate-950/60 border border-emerald-500/30 text-[var(--text)] select-all"
+          />
+        </div>
+
+        <!-- LinkedIn Share Caption -->
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               <i class="fa-brands fa-linkedin mr-1"></i> LinkedIn Post Caption (Mentions &amp; Tags Included)
@@ -318,9 +350,8 @@
   </a>
 
   <script>
-    // =========================================================================
-    // IMAGE ASSETS (Upload these to your GitHub repo in the same folder)
-    // =========================================================================
+    const REGISTRY_KEY = "biznexus_issued_registry_v1";
+
     const ASSET_PATHS = {
       iic: "iic-logo.png",               // 1st Logo (Left): Institution's Innovation Council
       dmims: "dmims-logo.png",           // 2nd Logo (Center): DMIMS Nagpur
@@ -332,9 +363,18 @@
 
     const loadedImages = {};
     let isUnlocked = false;
-    let credentialId =
+    let qrCanvas = document.createElement("canvas");
+
+    const credentialId =
       "BNX-2026-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const issueDate = new Date().toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
     document.getElementById("hidden-credential-id").value = credentialId;
+    document.getElementById("display-cred-id").textContent = credentialId;
 
     function preloadAssets(callback) {
       const keys = Object.keys(ASSET_PATHS);
@@ -357,6 +397,8 @@
 
     function getFormValues() {
       return {
+        id: credentialId,
+        issueDate: issueDate,
         name: document.getElementById("participant_name").value.trim() || "Participant Name",
         email: document.getElementById("email").value.trim(),
         teamName: document.getElementById("team_name").value.trim() || "Venture Team",
@@ -369,12 +411,42 @@
       };
     }
 
-    function updateLinkedInCaption(data) {
+    // Encode certificate payload into a portable, URL-safe base64 token so verify.html works on any device
+    function buildVerificationUrl(data) {
+      const payload = {
+        id: data.id,
+        n: data.name,
+        t: data.teamName,
+        p: data.purpose,
+        s: data.problem,
+        dt: data.issueDate
+      };
+      const jsonStr = JSON.stringify(payload);
+      const encoded = btoa(unescape(encodeURIComponent(jsonStr)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
+      return `${baseUrl}verify.html?id=${encodeURIComponent(data.id)}&d=${encoded}`;
+    }
+
+    function saveToLocalRegistry(data, verifyUrl) {
+      const registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || "{}");
+      registry[data.id] = {
+        ...data,
+        verifyUrl
+      };
+      localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry));
+    }
+
+    function updateLinkedInCaption(data, verifyUrl) {
       const captionEl = document.getElementById("linkedin-caption-text");
       captionEl.textContent =
         `Excited to share that our team "${data.teamName}" has earned the official BizNexus 2026 Business Model Certification for "${data.purpose}"! 🚀\n\n` +
         `A heartfelt thank you to @IIC DMIMS, @ED Cell DMIMS, and @Datta Meghe Institute of Management Studies (DMIMS) for fostering startup innovation and entrepreneurship.\n\n` +
-        `🏅 Credential ID: ${credentialId} | BizNexus Portal: https://iicdmims.vercel.app/Biznexus.html\n` +
+        `🏅 Credential ID: ${data.id}\n` +
+        `🔍 Verify Certificate Online: ${verifyUrl}\n` +
         `🎓 Explore Free Skill Courses & Certificates: https://openboxgrowth.vercel.app/\n\n` +
         `#BizNexus2026 #IICDMIMS #EDCellDMIMS #DMIMS #StartupIndia #BusinessModel #Entrepreneurship #OpenboxGrowthPartner`;
     }
@@ -458,20 +530,28 @@
 
     function renderCertificate() {
       const data = getFormValues();
-      updateLinkedInCaption(data);
+      const verifyUrl = buildVerificationUrl(data);
+      document.getElementById("hidden-verification-url").value = verifyUrl;
+      document.getElementById("shareable-verify-url").value = verifyUrl;
+      document.getElementById("open-verify-page-btn").href = verifyUrl;
+      updateLinkedInCaption(data, verifyUrl);
 
+      if (window.QRCode) {
+        QRCode.toCanvas(qrCanvas, verifyUrl, { width: 96, margin: 1 }, () => {
+          paintCanvas(data);
+        });
+      } else {
+        paintCanvas(data);
+      }
+    }
+
+    function paintCanvas(data) {
       const canvas = document.getElementById("certificate-canvas");
       const ctx = canvas.getContext("2d");
       const W = canvas.width;
       const H = canvas.height;
 
-      const issueDate = new Date().toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-      });
-
-      // 1. Cream Paper Background
+      // 1. Warm Cream Paper Background
       ctx.fillStyle = "#FAF8F3";
       ctx.fillRect(0, 0, W, H);
 
@@ -522,7 +602,7 @@
       ctx.font = "700 28px 'Cinzel', Georgia, serif";
       ctx.fillText("O F   B U S I N E S S   M O D E L   I N N O V A T I O N", W / 2, 312);
 
-      // 6. Presentation Subtext & Recipient Name Line
+      // 6. Presentation Subtext & Recipient Name
       ctx.fillStyle = "#1E293B";
       ctx.font = "500 25px Georgia, 'Times New Roman', serif";
       ctx.fillText("This certificate is proudly presented to:", W / 2, 376);
@@ -552,15 +632,26 @@
       const summaryText =
         `In recognition of developing and presenting a validated startup business model for BizNexus 2026 ` +
         `focused on "${data.purpose}" — addressing the core problem: "${data.problem}".`;
-      wrapCenterText(ctx, summaryText, W / 2, 536, 980, 29, 4);
+      wrapCenterText(ctx, summaryText, W / 2, 536, 960, 29, 4);
 
-      ctx.fillStyle = "#64748B";
-      ctx.font = "700 13px 'Plus Jakarta Sans', Arial, sans-serif";
+      // Credential ID & Issue Date Line
+      ctx.fillStyle = "#475569";
+      ctx.font = "800 13px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText(
-        `CREDENTIAL ID: ${credentialId}   •   ISSUED ON: ${issueDate.toUpperCase()}   •   IIC & ED CELL, DMIMS NAGPUR`,
+        `CREDENTIAL ID: ${data.id}   •   ISSUED ON: ${data.issueDate.toUpperCase()}   •   VERIFY ONLINE AT: /verify.html`,
         W / 2,
-        694
+        692
       );
+
+      // Scannable QR Code in Bottom-Right Corner above IIC Signatory
+      if (qrCanvas && qrCanvas.width > 0) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(W - 165, 622, 86, 86);
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(W - 165, 622, 86, 86);
+        ctx.drawImage(qrCanvas, W - 162, 625, 80, 80);
+      }
 
       // 8. THREE OFFICIAL SIGNATORY BLOCKS — SEQUENCE: DIRECTOR MA'AM -> ED CONVENOR -> IIC CONVENOR
       const signLineY = 835;
@@ -662,6 +753,10 @@
       submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Submitting to BizNexus Registry...</span>`;
       statusBanner.classList.add("hidden");
 
+      const data = getFormValues();
+      const verifyUrl = buildVerificationUrl(data);
+      document.getElementById("hidden-verification-url").value = verifyUrl;
+
       const formData = new FormData(form);
 
       try {
@@ -675,9 +770,12 @@
 
         if (response.ok) {
           isUnlocked = true;
+          saveToLocalRegistry(data, verifyUrl);
           renderCertificate();
 
           document.getElementById("cert-lock-overlay").classList.add("hidden");
+          document.getElementById("verification-share-box").classList.remove("hidden");
+
           const dlBtn = document.getElementById("download-cert-btn");
           dlBtn.disabled = false;
           dlBtn.className =
@@ -687,13 +785,13 @@
           statusBanner.className =
             "p-3.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30";
           statusBanner.innerHTML =
-            `✓ Business Model recorded! Download your certificate on the right, or explore more <a href="https://openboxgrowth.vercel.app/course.html" target="_blank" class="underline font-extrabold">free skill courses &amp; certificates here →</a>`;
+            `✓ Issued! Credential ID <strong>${data.id}</strong> is now live. Copy your verification link on the right or explore <a href="https://openboxgrowth.vercel.app/course.html" target="_blank" class="underline font-extrabold">free skill courses here →</a>`;
           statusBanner.classList.remove("hidden");
         } else {
-          const data = await response.json();
+          const respData = await response.json();
           const errMsg =
-            data && data.errors
-              ? data.errors.map(err => err.message).join(", ")
+            respData && respData.errors
+              ? respData.errors.map(err => err.message).join(", ")
               : "Submission failed. Please verify your inputs and try again.";
           throw new Error(errMsg);
         }
@@ -719,10 +817,16 @@
       link.click();
     }
 
+    function copyVerificationLink() {
+      const url = document.getElementById("shareable-verify-url").value;
+      navigator.clipboard.writeText(url);
+      alert("Certificate Verification Link copied to clipboard!");
+    }
+
     function copyLinkedInCaption() {
       const text = document.getElementById("linkedin-caption-text").textContent;
       navigator.clipboard.writeText(text);
-      alert("LinkedIn caption with @IIC DMIMS, @ED Cell DMIMS, @DMIMS & Openbox Growth Partner links copied!");
+      alert("LinkedIn caption with Verification Link & @IIC DMIMS, @ED Cell DMIMS, @DMIMS mentions copied!");
     }
 
     preloadAssets(() => {
