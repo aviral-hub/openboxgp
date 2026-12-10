@@ -183,7 +183,7 @@
 
                 <!-- Functional Actions -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button id="theme-toggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
+                    <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
                         <i class="fa-solid fa-moon text-sm hidden dark:block"></i>
                         <i class="fa-solid fa-sun text-sm dark:hidden"></i>
                     </button>
@@ -192,19 +192,19 @@
                     <div id="user-pill" class="hidden flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-500">
                         <span id="user-role-badge" class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] uppercase bg-blue-600 text-white">Student</span>
                         <span id="user-name-display" class="max-w-[72px] sm:max-w-none truncate">User</span>
-                        <button type="button" onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
+                        <button onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
 
-                    <!-- Sheet Portal Login Trigger -->
-                    <button id="header-login-btn" type="button" onclick="openSheetLoginModal('login')"
-                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0 cursor-pointer">
+                    <!-- Redirect to Sheet-backed login.html -->
+                    <a id="header-login-btn" href="login.html"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0">
                         <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>Portal Login</span>
-                    </button>
+                        <span>Login</span>
+                    </a>
 
-                    <button type="button" @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
+                    <button @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
                             <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
@@ -213,7 +213,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Drawer -->
+            <!-- Mobile Drawer (Touch-friendly 44px+ rows) -->
             <div x-show="mobileOpen" x-cloak class="md:hidden px-4 pb-5 pt-2 flex flex-col gap-1.5 border-t border-slate-200 dark:border-white/10" @click.away="mobileOpen = false">
                 <a href="course.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
                     <span><i class="fa-solid fa-graduation-cap mr-2"></i> Learning Portal</span>
@@ -229,8 +229,8 @@
                 </a>
                 <a href="#how-it-works" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">How It Works</a>
                 <a href="#tracks" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Cohort Paths</a>
-                <button type="button" @click="mobileOpen = false" onclick="openSheetLoginModal('login')" class="text-left px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)] cursor-pointer">Student / Mentor Login</button>
-                <button id="mobile-logout-btn" type="button" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest cursor-pointer">Logout</button>
+                <a href="login.html" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Student / Mentor Login</a>
+                <button id="mobile-logout-btn" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest">Logout</button>
             </div>
         </header>
     </div>
@@ -262,11 +262,11 @@
                     <span id="hero-primary-sub" class="text-[10px] opacity-85 font-normal mt-0.5 tracking-wide">Watch-to-End Modules • Step Tasks • Proctored Exams</span>
                 </a>
 
-                <button type="button" onclick="openSheetLoginModal('login')"
-                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200 cursor-pointer">
+                <a href="login.html"
+                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200">
                     <span class="flex items-center gap-2 text-sm sm:text-base"><i class="fa-solid fa-id-card text-blue-500 text-xs"></i> Student / Mentor Portal Login</span>
                     <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Sign In or Create Account • Progress Synced</span>
-                </button>
+                </a>
             </div>
 
             <!-- Role Quick-Access Cards -->
@@ -274,159 +274,23 @@
                 <a href="course.html" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-blue-500/40 active:scale-[0.99] transition-all group">
                     <div class="text-[11px] font-bold text-blue-500 uppercase tracking-wider mb-1">01 / Student Portal</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-blue-500">Enrolled Tracks &amp; Sprints →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, submit deliverables, and claim verified certificates.</p>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, finish step tasks, and pass proctored quizzes.</p>
                 </a>
 
-                <button type="button" onclick="openSheetLoginModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group cursor-pointer">
+                <a href="login.html?role=mentor" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group">
                     <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Studio</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-emerald-500">Review &amp; Build Tracks →</div>
                     <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student tasks, send remarks, and publish new modules.</p>
-                </button>
+                </a>
 
-                <button type="button" onclick="openSheetLoginModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group cursor-pointer">
+                <a href="login.html?role=admin" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group">
                     <div class="text-[11px] font-bold text-amber-500 uppercase tracking-wider mb-1">03 / Admin Control</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; Records →</div>
                     <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles and manage live Google Sheet records.</p>
-                </button>
+                </a>
             </div>
         </div>
     </main>
 
-    <!-- SHEET LOGIN / REGISTER MODAL -->
-    <div id="sheet-auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[var(--card)] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
-            <button type="button" onclick="closeSheetLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="flex items-center gap-2 mb-3">
-                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Openbox Sheet Authentication</span>
-            </div>
-            <h2 class="heading-font text-xl font-bold text-[var(--foreground)] mb-1">Access Your Workspace</h2>
-            <p class="text-xs text-[var(--muted-text)] mb-5">Sign in with your registered email &amp; password, or create a free student account.</p>
-
-            <!-- Login / Sign Up Switcher -->
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--muted-bg)] mb-5">
-                <button type="button" id="sheet-tab-login" onclick="switchSheetAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer">Login</button>
-                <button type="button" id="sheet-tab-register" onclick="switchSheetAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer">Student Sign Up</button>
-            </div>
-
-            <form onsubmit="submitSheetLogin(event)" class="space-y-3.5">
-                <div id="sheet-name-wrap" class="hidden">
-                    <label class="block text-xs font-semibold mb-1">Full Name (Printed on Certificate)</label>
-                    <input type="text" id="sheet-inp-name" placeholder="Aviral Pathak" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Email Address</label>
-                    <input type="email" id="sheet-inp-email" placeholder="you@example.com" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Password</label>
-                    <input type="password" id="sheet-inp-pass" placeholder="••••••••" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
-                </div>
-                <div id="sheet-gh-wrap" class="hidden">
-                    <label class="block text-xs font-semibold mb-1">GitHub Profile URL (Optional)</label>
-                    <input type="url" id="sheet-inp-gh" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
-                </div>
-
-                <button type="submit" id="sheet-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer transition">
-                    Login to Workspace
-                </button>
-                <p id="sheet-auth-msg" class="text-xs font-semibold text-center"></p>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        let sheetMode = "login";
-
-        function openSheetLoginModal(mode = "login") {
-            switchSheetAuthTab(mode);
-            document.getElementById("sheet-auth-msg").textContent = "";
-            document.getElementById("sheet-auth-modal").classList.remove("hidden");
-        }
-
-        // Alias in case any other button calls openAuthModal()
-        function openAuthModal(mode = "login") {
-            openSheetLoginModal(mode);
-        }
-
-        function closeSheetLoginModal() {
-            document.getElementById("sheet-auth-modal").classList.add("hidden");
-        }
-
-        function switchSheetAuthTab(mode) {
-            sheetMode = mode;
-            const isReg = mode === "register";
-            document.getElementById("sheet-name-wrap").classList.toggle("hidden", !isReg);
-            document.getElementById("sheet-gh-wrap").classList.toggle("hidden", !isReg);
-            document.getElementById("sheet-submit-btn").textContent = isReg ? "Create Student Account" : "Login to Workspace";
-            document.getElementById("sheet-tab-login").className = !isReg
-                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
-                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
-            document.getElementById("sheet-tab-register").className = isReg
-                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
-                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
-        }
-
-        async function submitSheetLogin(e) {
-            e.preventDefault();
-            const btn = document.getElementById("sheet-submit-btn");
-            const msg = document.getElementById("sheet-auth-msg");
-            btn.disabled = true;
-            btn.textContent = "Verifying with Google Sheet...";
-            msg.textContent = "";
-
-            const name = document.getElementById("sheet-inp-name").value.trim();
-            const email = document.getElementById("sheet-inp-email").value.trim();
-            const password = document.getElementById("sheet-inp-pass").value.trim();
-            const github = document.getElementById("sheet-inp-gh").value.trim();
-
-            if (sheetMode === "register" && !name) {
-                msg.textContent = "Please enter your full name.";
-                msg.className = "text-xs font-semibold text-center text-red-400";
-                btn.disabled = false;
-                btn.textContent = "Create Student Account";
-                return;
-            }
-
-            try {
-                const res = await fetch(APPS_SCRIPT_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: sheetMode, name, email, password, github })
-                });
-                const data = await res.json();
-
-                if (data.status === "success") {
-                    currentUser = data.user;
-                    localStorage.setItem("openbox_user", JSON.stringify(data.user));
-                    localStorage.setItem("openbox_progress", JSON.stringify(data.completedLessons || {}));
-                    localStorage.setItem("openbox_approved", JSON.stringify(data.approvedCourses || []));
-                    localStorage.setItem("openbox_submissions", JSON.stringify(data.mySubmissions || []));
-
-                    closeSheetLoginModal();
-                    if (typeof syncNavbarAuth === "function") syncNavbarAuth();
-
-                    // Route based on Sheet Role
-                    if (typeof isStaff === "function" && isStaff()) {
-                        window.location.href = "studio.html";
-                    } else {
-                        window.location.href = "course.html";
-                    }
-                } else {
-                    msg.textContent = data.message || "Invalid email or password.";
-                    msg.className = "text-xs font-semibold text-center text-red-400";
-                }
-            } catch (err) {
-                msg.textContent = "Connection error. Verify APPS_SCRIPT_URL in shared.js.";
-                msg.className = "text-xs font-semibold text-center text-red-400";
-            } finally {
-                btn.disabled = false;
-                btn.textContent = sheetMode === "register" ? "Create Student Account" : "Login to Workspace";
-            }
-        }
-    </script>
 </body>
-
 </html>
