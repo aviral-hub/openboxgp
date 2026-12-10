@@ -184,7 +184,7 @@
 
                 <!-- Functional Actions -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
+                    <button id="theme-toggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
                         <i class="fa-solid fa-moon text-sm hidden dark:block"></i>
                         <i class="fa-solid fa-sun text-sm dark:hidden"></i>
                     </button>
@@ -193,19 +193,19 @@
                     <div id="user-pill" class="hidden flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-500">
                         <span id="user-role-badge" class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] uppercase bg-blue-600 text-white">Student</span>
                         <span id="user-name-display" class="max-w-[72px] sm:max-w-none truncate">User</span>
-                        <button onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
+                        <button type="button" onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
 
-                    <!-- Redirect to login.html -->
-                    <a id="header-login-btn" href="login.html"
-                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0">
+                    <!-- Open Unified Login Modal -->
+                    <button id="header-login-btn" type="button" onclick="openAuthModal()"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0 cursor-pointer">
                         <i class="fa-solid fa-right-to-bracket"></i>
                         <span>Login</span>
-                    </a>
+                    </button>
 
-                    <button @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
+                    <button type="button" @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
                             <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
@@ -230,8 +230,8 @@
                 </a>
                 <a href="#how-it-works" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">How It Works</a>
                 <a href="#tracks" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Cohort Paths</a>
-                <a href="login.html" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Google / Student Login</a>
-                <button id="mobile-logout-btn" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest">Logout</button>
+                <button type="button" @click="mobileOpen = false" onclick="openAuthModal()" class="text-left px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)] cursor-pointer">Google / Student Login</button>
+                <button id="mobile-logout-btn" type="button" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest cursor-pointer">Logout</button>
             </div>
         </header>
     </div>
@@ -263,11 +263,11 @@
                     <span id="hero-primary-sub" class="text-[10px] opacity-85 font-normal mt-0.5 tracking-wide">Watch-to-End Modules • Step Tasks • Proctored Exams</span>
                 </a>
 
-                <a href="login.html"
-                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200">
+                <button type="button" onclick="openAuthModal()"
+                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200 cursor-pointer">
                     <span class="flex items-center gap-2 text-sm sm:text-base"><i class="fa-brands fa-google text-blue-500 text-xs"></i> Continue with Google / Student ID</span>
                     <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Password-Free Login &amp; Cloud Sync</span>
-                </a>
+                </button>
             </div>
 
             <!-- Role Quick-Access Cards -->
@@ -278,250 +278,306 @@
                     <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, finish step tasks, and pass proctored quizzes.</p>
                 </a>
 
-                <a href="login.html?role=mentor" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group">
-                    <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Studio</div>
+                <button type="button" onclick="openAuthModal(null, 'mentor')" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group text-left cursor-pointer">
+                    <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Access</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-emerald-500">Review &amp; Build Tracks →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Audit GitHub repos, check proctored scores, and publish lessons.</p>
-                </a>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student deliverables, send remarks, and publish lessons.</p>
+                </button>
 
-                <a href="login.html?role=admin" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group">
+                <button type="button" onclick="openAuthModal(null, 'admin')" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group text-left cursor-pointer">
                     <div class="text-[11px] font-bold text-amber-500 uppercase tracking-wider mb-1">03 / Admin Control</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; CMS →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles, manage tiers, and sync Google Sheets.</p>
-                </a>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles, manage tiers, and control live sheets.</p>
+                </button>
             </div>
         </div>
     </main>
 
-    <!-- Interactive Journey Section (Phone-Optimized Horizontal Step Pills + Terminal) -->
-    <section id="how-it-works" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10 sm:mb-16">
-                <h2 class="heading-font text-2xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
-                    How We Turn Students into <span class="text-blue-500">Engineers</span>
-                </h2>
-                <p class="text-xs sm:text-sm text-[var(--muted-text)] max-w-xl mx-auto">Tap any stage below to inspect the live Openbox verification pipeline.</p>
+    <!-- OPENBOX UNIFIED AUTH MODAL -->
+    <div id="openbox-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto" onclick="if(event.target === this) closeAuthModal()">
+        <div class="relative w-full max-w-md my-8 bg-[var(--card)] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl text-[var(--muted-text)]">
+
+            <!-- Close Button -->
+            <button type="button" onclick="closeAuthModal()" aria-label="Close login modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[var(--muted-bg)] hover:bg-blue-600/20 text-[var(--muted-text)] hover:text-[var(--foreground)] flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- In-App Browser Warning -->
+            <div id="webview-warning" class="hidden mb-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs leading-relaxed">
+                <p class="font-extrabold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Opened Inside an App Browser</p>
+                <p>Google blocks Sign-In inside WhatsApp/Instagram browsers. Tap <strong>⋮</strong> or <strong>Share</strong> and choose <strong>"Open in Chrome / Safari"</strong>, or use <strong>Student Quick Access</strong> below.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-                <!-- Horizontal scroll on phones, vertical stack on desktop -->
-                <div class="lg:col-span-5 flex lg:flex-col gap-3 overflow-x-auto no-scrollbar pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
-                    <button onclick="switchTab(1)" id="step-btn-1" class="tab-btn min-w-[240px] sm:min-w-[280px] lg:min-w-0 shrink-0 lg:w-full text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-blue-600/10 border-blue-500/30 cursor-pointer">
-                        <div class="flex items-start gap-3.5">
-                            <span id="step-num-1" class="heading-font text-base sm:text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded shrink-0">01</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-sm sm:text-base">Google OAuth &amp; Sync</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1">Sign in password-free and restore your enrolled tracks &amp; video timestamps.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(2)" id="step-btn-2" class="tab-btn min-w-[240px] sm:min-w-[280px] lg:min-w-0 shrink-0 lg:w-full text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 cursor-pointer">
-                        <div class="flex items-start gap-3.5">
-                            <span id="step-num-2" class="heading-font text-base sm:text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded shrink-0">02</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-sm sm:text-base">Watch-to-End &amp; Step Tasks</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1">Watch full lectures without skipping and complete step-by-step milestones.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(3)" id="step-btn-3" class="tab-btn min-w-[240px] sm:min-w-[280px] lg:min-w-0 shrink-0 lg:w-full text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 cursor-pointer">
-                        <div class="flex items-start gap-3.5">
-                            <span id="step-num-3" class="heading-font text-base sm:text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded shrink-0">03</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-sm sm:text-base">Proctored Exam &amp; Review</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1">Pass the anti-cheat proctored assessment (≥75%) and submit GitHub links.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(4)" id="step-btn-4" class="tab-btn min-w-[240px] sm:min-w-[280px] lg:min-w-0 shrink-0 lg:w-full text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 cursor-pointer">
-                        <div class="flex items-start gap-3.5">
-                            <span id="step-num-4" class="heading-font text-base sm:text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded shrink-0">04</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-sm sm:text-base">Verified Certification</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1">Download high-res Openbox PNG credentials and share directly on LinkedIn.</p>
-                            </div>
-                        </div>
-                    </button>
+            <div class="flex items-center justify-between gap-2 mb-4 pr-8">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Openbox Unified Auth</span>
                 </div>
-
-                <!-- Terminal Preview -->
-                <div class="lg:col-span-7 bg-[#111115] border border-white/5 rounded-xl overflow-hidden shadow-2xl">
-                    <div class="bg-[#16161c] px-4 py-3 border-b border-white/5 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/40"></span>
-                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500/40"></span>
-                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500/40"></span>
-                        </div>
-                        <div id="terminal-title" class="text-[11px] sm:text-xs text-gray-400 font-mono truncate">openbox-verify.sh</div>
-                        <div class="w-6 sm:w-12"></div>
-                    </div>
-                    <div class="p-4 sm:p-6 font-mono text-xs sm:text-sm min-h-[260px] sm:min-h-[320px] flex flex-col justify-between text-left overflow-x-auto">
-                        <div id="terminal-content" class="space-y-3 sm:space-y-4 leading-relaxed text-gray-300"></div>
-                        <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] text-gray-500">
-                            <span id="terminal-status" class="truncate">Pipeline Status: STANDBY</span>
-                            <span class="shrink-0 ml-2">UTF-8</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cohort Paths -->
-    <section id="tracks" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10 sm:mb-16">
-                <h2 class="heading-font text-2xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
-                    One Community. <span class="text-blue-500">Two Paths to Growth.</span>
-                </h2>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <i class="fa-solid fa-shield-check mr-1"></i> Password-Free
+                </span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto items-stretch">
-                <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-[var(--card)]">
-                    <div>
-                        <div class="text-xs font-bold tracking-wider text-[var(--muted-text)] uppercase mb-2">The Foundation</div>
-                        <h3 class="heading-font text-xl sm:text-2xl font-bold text-[var(--foreground)] mb-2">4-Week Task Sprint</h3>
-                        <p class="text-xs sm:text-sm text-[var(--muted-text)] mb-6">Your entry point into real engineering workflows with structured task milestones.</p>
-                        <ul class="space-y-3 text-xs sm:text-sm text-[var(--muted-text)] border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
-                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Curated Core Learning Materials</li>
-                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Interactive Step-by-Step Milestones</li>
-                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Peer Student Dev Community Access</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="mb-4"><span class="heading-font text-3xl font-bold text-[var(--foreground)]">₹0</span> <span class="text-xs ml-1">Open Access</span></div>
-                        <a href="course.html" class="w-full inline-flex justify-center items-center py-3.5 text-xs sm:text-sm font-semibold text-[var(--foreground)] bg-[var(--muted-bg)] hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-white/10 rounded-xl transition-all">
-                            Open Sprint Catalog →
-                        </a>
-                    </div>
+            <h2 id="auth-modal-title" class="heading-font text-2xl font-bold text-[var(--foreground)] mb-1">Welcome to Openbox</h2>
+            <p class="text-xs text-[var(--muted-text)] mb-6">
+                Sign in instantly with your Google account or enter your student details below—zero passwords required.
+            </p>
+
+            <!-- METHOD 1: MOBILE-SAFE FULL-PAGE REDIRECT SIGN IN WITH GOOGLE -->
+            <div class="mb-6">
+                <button
+                    type="button"
+                    id="btn-google-redirect"
+                    onclick="startMobileSafeGoogleLogin()"
+                    class="w-full py-3 px-4 rounded-full bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 border border-slate-300 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-3 cursor-pointer"
+                >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+            </div>
+
+            <div class="relative flex py-2 items-center mb-6">
+                <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
+                <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-text)]">Or Student Quick Access</span>
+                <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
+            </div>
+
+            <!-- METHOD 2: INSTANT STUDENT QUICK ACCESS -->
+            <form onsubmit="handleInstantStudentLogin(event)" class="space-y-4">
+                <div>
+                    <label for="inp-name" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">Full Name (Printed on Certificate)</label>
+                    <input
+                        type="text"
+                        id="inp-name"
+                        name="name"
+                        autocomplete="name"
+                        placeholder="Aviral Pathak"
+                        required
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
+                    />
                 </div>
 
-                <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl border-2 border-blue-500/40 bg-[var(--card)] shadow-xl">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold tracking-wider text-emerald-500 uppercase mb-3">Unlocked for All (Testing)</div>
-                        <h3 class="heading-font text-xl sm:text-2xl font-bold text-[var(--foreground)] mb-2">Full Accelerator Track</h3>
-                        <p class="text-xs sm:text-sm text-[var(--muted-text)] mb-6">Write production code, interface with tech pros, and claim verified proof of your skillset.</p>
-                        <ul class="space-y-3 text-xs sm:text-sm text-[var(--foreground)] border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
-                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> <strong>Weekend Interactive Panels</strong> with Tech Pros</li>
-                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> <strong>Verified Internship Certificate</strong> &amp; Reference Letter</li>
-                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> 1-on-1 Critical Pull Request Reviews</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="mb-4"><span class="heading-font text-3xl font-bold text-emerald-500">FREE</span> <span class="text-xs ml-1">Open Testing Access</span></div>
-                        <a href="course.html" class="w-full inline-flex justify-center items-center py-3.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-lg transition-all">
-                            Launch Accelerator Portal 🚀
-                        </a>
-                    </div>
+                <div>
+                    <label for="inp-email" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">College or Personal Email</label>
+                    <input
+                        type="email"
+                        id="inp-email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="20261076@dmims.edu.in"
+                        required
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
+                    />
                 </div>
+
+                <div>
+                    <label for="inp-gh" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">GitHub / LinkedIn URL (Optional)</label>
+                    <input
+                        type="url"
+                        id="inp-gh"
+                        name="github"
+                        autocomplete="url"
+                        placeholder="https://github.com/username"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
+                    />
+                </div>
+
+                <button type="submit" id="btn-instant-login" class="w-full py-3 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer transition flex items-center justify-center gap-2">
+                    <span>Enter Learning Workspace</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <p id="auth-msg" class="mt-4 text-xs font-semibold text-center"></p>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 text-[11px] text-[var(--muted-text)] flex items-center justify-between">
+                <span><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Zero-password authentication</span>
+                <a href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20need%20help%20accessing%20the%20Openbox%20portal." target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline font-semibold">WhatsApp Help</a>
             </div>
         </div>
-    </section>
-
-    <!-- Proof of Work Showcase -->
-    <section id="proof" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10 sm:mb-16">
-                <h2 class="heading-font text-2xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">Engineered by Our Interns</h2>
-                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-xs sm:text-base">Real Code. Real Impact. No basic todo-list clones.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
-                <div class="p-5 sm:p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-3 sm:space-y-4 shadow-sm">
-                    <div class="text-xs text-blue-500 font-mono">01 / Distributed Task Engine</div>
-                    <h4 class="text-[var(--foreground)] font-bold text-base sm:text-lg heading-font">Real-Time Sync Engine</h4>
-                    <p class="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed">Building a highly concurrent task manager with strict real-time room synchronization states.</p>
-                    <div class="text-[11px] sm:text-xs text-[var(--muted-text)] font-mono">React • Node.js • Socket.io • MongoDB</div>
-                </div>
-                <div class="p-5 sm:p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-3 sm:space-y-4 shadow-sm">
-                    <div class="text-xs text-blue-500 font-mono">02 / High-Throughput Checkout Pipeline</div>
-                    <h4 class="text-[var(--foreground)] font-bold text-base sm:text-lg heading-font">Secure Transaction Flow</h4>
-                    <p class="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed">Engineering a modular, highly secure transactional checkout route with strict database validation rules.</p>
-                    <div class="text-[11px] sm:text-xs text-[var(--muted-text)] font-mono">Next.js • TypeScript • Stripe • Tailwind CSS</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mobile Sticky Bottom Quick-Action Bar (Phones Only) -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card)]/95 backdrop-blur-lg border-t border-slate-200 dark:border-white/10 px-3 py-2.5 flex items-center gap-2 shadow-2xl">
-        <a href="course.html" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-extrabold text-center flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span id="mobile-bar-cta-text">Learning Portal</span>
-        </a>
-        <a href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20have%20a%20question%20about%20the%20Openbox%20curriculum." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
-            <span>Help</span>
-        </a>
     </div>
 
     <script>
-        const tabData = {
-            1: {
-                title: "openbox-auth_sync.sh",
-                status: "AUTH STATUS: PASSWORD_FREE_OAUTH",
-                content: `<p class="text-gray-500">// Verifying candidate Google / College identity...</p><p class="text-blue-400">$ openbox auth --verify-google-oauth --sync-sheet</p><div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2"><p class="text-white font-medium">[SYSTEM LOG]: Session hydrated from live Google Sheet.</p><p class="text-green-400">✓ Enrolled tracks &amp; saved video timestamps restored.</p></div>`
-            },
-            2: {
-                title: "watch_and_build_tracker.js",
-                status: "TRACKING: WATCH_TO_END + STEP_TASKS",
-                content: `<p class="text-blue-400">$ openbox track --enforce-full-video --interactive-steps</p><div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2"><p class="text-white font-medium">[SYSTEM SCOPE]: Anti-Skip Video &amp; Milestone Stepper</p><p>🚀 Auto-saves video watch progress every second &amp; unlocks deliverables step-by-step.</p></div>`
-            },
-            3: {
-                title: "proctored_exam_guard.py",
-                status: "PROCTOR STATUS: ANTI_CHEAT_ACTIVE",
-                content: `<p class="text-blue-400">$ openbox exam --fullscreen --tab-guard --pass-threshold=75</p><div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2"><p class="text-emerald-400 font-medium">[PROCTOR LOG]: 0 tab-switch warnings • Assessment passed (88%).</p></div>`
-            },
-            4: {
-                title: "production_deploy_stream.sh",
-                status: "DEPLOY STATUS: VERIFIED",
-                content: `<p class="text-blue-400">$ openbox-pipeline --issue-verified-certificate</p><div class="p-3 bg-emerald-950/40 rounded border border-emerald-500/20 text-emerald-400 space-y-1 mt-2"><p class="font-bold">✓ CREDENTIAL ISSUED [OBX-VERIFIED]</p><p class="text-xs">High-resolution certificate &amp; LinkedIn share caption unlocked.</p></div>`
-            }
-        };
+        const GOOGLE_CLIENT_ID = "346521465461-cmjnljpddr5b128v9jheh3dl0t9dv0fu.apps.googleusercontent.com";
 
-        function switchTab(id) {
-            document.getElementById("terminal-title").innerText = tabData[id].title;
-            document.getElementById("terminal-status").innerText = "Pipeline Status: " + tabData[id].status;
-            document.getElementById("terminal-content").innerHTML = tabData[id].content;
-            document.querySelectorAll(".tab-btn").forEach((btn, i) => {
-                const badge = document.getElementById(`step-num-${i + 1}`);
-                if (i + 1 === id) {
-                    btn.classList.add("bg-blue-600/10", "border-blue-500/30");
-                    btn.classList.remove("bg-[var(--card)]");
-                    badge.className = "heading-font text-base sm:text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded shrink-0";
-                } else {
-                    btn.classList.remove("bg-blue-600/10", "border-blue-500/30");
-                    btn.classList.add("bg-[var(--card)]");
-                    badge.className = "heading-font text-base sm:text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded shrink-0";
-                }
-            });
+        function openAuthModal(courseSlug = null, requestedRole = null) {
+            if (courseSlug) {
+                sessionStorage.setItem("openbox_next_course", courseSlug);
+            }
+            if (requestedRole) {
+                sessionStorage.setItem("openbox_requested_role", requestedRole);
+            }
+            const titleEl = document.getElementById("auth-modal-title");
+            if (titleEl) {
+                titleEl.textContent = requestedRole === "admin"
+                    ? "Admin Sign-In — Openbox"
+                    : requestedRole === "mentor"
+                        ? "Mentor Sign-In — Openbox"
+                        : "Welcome to Openbox";
+            }
+            const modal = document.getElementById("openbox-auth-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            switchTab(1);
+        function closeAuthModal() {
+            const modal = document.getElementById("openbox-auth-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
 
-            // Personalize Hero & Mobile Bottom Bar CTA if student is already signed in
-            if (typeof currentUser !== "undefined" && currentUser) {
-                const labelEl = document.getElementById("hero-primary-label");
-                const subEl = document.getElementById("hero-primary-sub");
-                const mobileBarText = document.getElementById("mobile-bar-cta-text");
-                const count = (typeof enrolledCourses !== "undefined" && Array.isArray(enrolledCourses)) ? enrolledCourses.length : 0;
-
-                if (labelEl) {
-                    labelEl.innerHTML = count > 0
-                        ? `Resume Enrolled Tracks (${count}) <i class="fa-solid fa-arrow-right text-xs"></i>`
-                        : `Open My Learning Workspace <i class="fa-solid fa-arrow-right text-xs"></i>`;
-                }
-                if (subEl) {
-                    subEl.textContent = `Signed in as ${currentUser.name} • Progress & Video Timestamps Synced`;
-                }
-                if (mobileBarText) {
-                    mobileBarText.textContent = count > 0 ? `Resume Tracks (${count})` : "My Workspace";
-                }
-            }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeAuthModal();
         });
+
+        // Detect WhatsApp / Instagram / LinkedIn in-app WebViews where Google blocks OAuth
+        (function detectInAppBrowser() {
+            const ua = navigator.userAgent || "";
+            if (/FBAN|FBAV|Instagram|WhatsApp|LinkedInApp|wv\)/i.test(ua)) {
+                const warn = document.getElementById("webview-warning");
+                if (warn) warn.classList.remove("hidden");
+            }
+        })();
+
+        function completeSessionAndRedirect(data) {
+            if (typeof hydrateUserSession === "function") {
+                hydrateUserSession(data);
+            } else {
+                window.currentUser = data.user;
+                localStorage.setItem("openbox_user", JSON.stringify(data.user));
+                localStorage.setItem("openbox_progress", JSON.stringify(data.completedLessons || {}));
+                localStorage.setItem("openbox_video_watch", JSON.stringify(data.videoWatch || {}));
+                localStorage.setItem("openbox_enrolled", JSON.stringify(data.enrolledCourses || []));
+                localStorage.setItem("openbox_approved", JSON.stringify(data.approvedCourses || []));
+                localStorage.setItem("openbox_submissions", JSON.stringify(data.mySubmissions || []));
+            }
+
+            if (data.quizResults) {
+                localStorage.setItem("openbox_quiz_results", JSON.stringify(data.quizResults));
+            }
+
+            const requestedRole = sessionStorage.getItem("openbox_requested_role");
+            sessionStorage.removeItem("openbox_requested_role");
+
+            if ((typeof isStaff === "function" && isStaff()) || requestedRole === "admin" || requestedRole === "mentor") {
+                window.location.href = "studio.html";
+            } else {
+                const nextCourse = sessionStorage.getItem("openbox_next_course") || new URLSearchParams(window.location.search).get("course");
+                sessionStorage.removeItem("openbox_next_course");
+                window.location.href = nextCourse
+                    ? `course.html?course=${encodeURIComponent(nextCourse)}`
+                    : "course.html";
+            }
+        }
+
+        // Mobile-Safe Full-Page Redirect OAuth (Zero popups, works on iOS Safari & Android Chrome)
+        function startMobileSafeGoogleLogin() {
+            const params = new URLSearchParams(window.location.search);
+            const nextCourse = params.get("course");
+            if (nextCourse) sessionStorage.setItem("openbox_next_course", nextCourse);
+
+            const cleanPath = window.location.pathname.replace(/index\.html$/, "");
+            const redirectUri = window.location.origin + cleanPath;
+            const nonce = Math.random().toString(36).substring(2) + Date.now();
+            const oauthUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+            oauthUrl.searchParams.set("client_id", GOOGLE_CLIENT_ID);
+            oauthUrl.searchParams.set("redirect_uri", redirectUri);
+            oauthUrl.searchParams.set("response_type", "id_token");
+            oauthUrl.searchParams.set("scope", "openid email profile");
+            oauthUrl.searchParams.set("nonce", nonce);
+            oauthUrl.searchParams.set("prompt", "select_account");
+
+            window.location.href = oauthUrl.toString();
+        }
+
+        // Automatically process #id_token=... when Google redirects back to index.html
+        async function processGoogleRedirectCallback() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("login") === "1" || params.get("auth") === "1") {
+                openAuthModal(params.get("course"), params.get("role"));
+            }
+
+            if (!window.location.hash || !window.location.hash.includes("id_token=")) return;
+
+            openAuthModal();
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            const idToken = hashParams.get("id_token");
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+
+            if (!idToken) return;
+
+            const msg = document.getElementById("auth-msg");
+            const gBtn = document.getElementById("btn-google-redirect");
+            if (gBtn) gBtn.disabled = true;
+            msg.textContent = "Verifying Google account & restoring progress...";
+            msg.className = "mt-4 text-xs font-semibold text-center text-blue-400";
+
+            try {
+                const data = await postToOpenboxApi({
+                    action: "google_signin",
+                    credential: idToken
+                });
+
+                if (data.status === "success") {
+                    completeSessionAndRedirect(data);
+                } else {
+                    msg.textContent = data.message || "Google Sign-In failed.";
+                    msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+                }
+            } catch (err) {
+                msg.textContent = err.message || "Connection error.";
+                msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+            } finally {
+                if (gBtn) gBtn.disabled = false;
+            }
+        }
+
+        // Handler 2: Instant Student Access
+        async function handleInstantStudentLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById("btn-instant-login");
+            const msg = document.getElementById("auth-msg");
+
+            const name = document.getElementById("inp-name").value.trim();
+            const email = document.getElementById("inp-email").value.trim();
+            const github = document.getElementById("inp-gh").value.trim();
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Loading Workspace...</span>`;
+            msg.textContent = "";
+
+            try {
+                const data = await postToOpenboxApi({
+                    action: "instant_signin",
+                    name: name,
+                    email: email,
+                    github: github
+                });
+
+                if (data.status === "success") {
+                    completeSessionAndRedirect(data);
+                } else {
+                    msg.textContent = data.message || "Could not sign in.";
+                    msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+                }
+            } catch (err) {
+                msg.textContent = err.message || "Connection error.";
+                msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Enter Learning Workspace</span> <i class="fa-solid fa-arrow-right"></i>`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", processGoogleRedirectCallback);
     </script>
 </body>
+
 </html>
