@@ -172,10 +172,10 @@
                     <a href="#how-it-works" class="hover:text-[var(--foreground)] transition-colors">Framework</a>
                     <a href="#tracks" class="hover:text-[var(--foreground)] transition-colors">Cohort Paths</a>
                     <a href="#proof" class="hover:text-[var(--foreground)] transition-colors">Showcase</a>
+                    <a href="#faqs" class="hover:text-[var(--foreground)] transition-colors">FAQ Hub</a>
                     <a href="course.html" class="text-blue-500 hover:text-blue-400 font-bold flex items-center gap-1.5">
                         <i class="fa-solid fa-graduation-cap"></i> Learning Portal
                     </a>
-                    <a href="portal.html" class="hover:text-[var(--foreground)] transition-colors">Track Hub</a>
                     <a id="nav-studio-link" href="studio.html" class="hidden text-amber-500 hover:text-amber-400 font-bold flex items-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i> Admin Studio
                     </a>
@@ -183,28 +183,28 @@
 
                 <!-- Functional Actions -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
+                    <button id="theme-toggle" type="button" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0" title="Toggle Theme">
                         <i class="fa-solid fa-moon text-sm hidden dark:block"></i>
                         <i class="fa-solid fa-sun text-sm dark:hidden"></i>
                     </button>
 
-                    <!-- Active User Pill -->
+                    <!-- Active User Pill (Shown when logged in via Sheet) -->
                     <div id="user-pill" class="hidden flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-500">
                         <span id="user-role-badge" class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] uppercase bg-blue-600 text-white">Student</span>
                         <span id="user-name-display" class="max-w-[72px] sm:max-w-none truncate">User</span>
-                        <button onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
+                        <button type="button" onclick="logoutUser()" class="ml-0.5 text-slate-400 hover:text-red-400 cursor-pointer p-1" title="Logout">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
 
-                    <!-- Redirect to Sheet-backed login.html -->
-                    <a id="header-login-btn" href="login.html"
-                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0">
+                    <!-- Sheet Portal Login Trigger (Opens Inline Sheet Login Modal) -->
+                    <button id="header-login-btn" type="button" onclick="openSheetAuthModal('login')"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0 cursor-pointer">
                         <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>Login</span>
-                    </a>
+                        <span>Portal Login</span>
+                    </button>
 
-                    <button @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
+                    <button type="button" @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
                             <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
@@ -213,15 +213,11 @@
                 </div>
             </div>
 
-            <!-- Mobile Drawer (Touch-friendly 44px+ rows) -->
+            <!-- Mobile Drawer -->
             <div x-show="mobileOpen" x-cloak class="md:hidden px-4 pb-5 pt-2 flex flex-col gap-1.5 border-t border-slate-200 dark:border-white/10" @click.away="mobileOpen = false">
                 <a href="course.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
                     <span><i class="fa-solid fa-graduation-cap mr-2"></i> Learning Portal</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-                <a href="portal.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--muted-bg)] text-sm font-semibold text-[var(--foreground)]">
-                    <span><i class="fa-solid fa-layer-group mr-2 text-blue-500"></i> Track Catalog Hub</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
                 </a>
                 <a id="mobile-studio-link" href="studio.html" class="hidden flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-500/10 text-sm font-bold text-amber-500">
                     <span><i class="fa-solid fa-sliders mr-2"></i> Mentor / Admin Studio</span>
@@ -229,8 +225,12 @@
                 </a>
                 <a href="#how-it-works" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">How It Works</a>
                 <a href="#tracks" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Cohort Paths</a>
-                <a href="login.html" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Student / Mentor Login</a>
-                <button id="mobile-logout-btn" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest">Logout</button>
+                <a href="#proof" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Intern Showcase</a>
+                <a href="#faqs" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">FAQ Hub</a>
+                <button type="button" @click="mobileOpen = false" onclick="openSheetAuthModal('login')" class="text-left px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)] cursor-pointer">
+                    <i class="fa-solid fa-id-card mr-2 text-blue-500"></i> Student / Mentor Login
+                </button>
+                <button id="mobile-logout-btn" type="button" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest cursor-pointer">Logout</button>
             </div>
         </header>
     </div>
@@ -251,22 +251,22 @@
             </h1>
 
             <p class="text-sm sm:text-lg md:text-xl text-[var(--muted-text)] max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-1">
-                Traditional courses teach you syntax. Openbox throws you into active engineering &amp; growth pipelines. Watch modules till completion, ship step-by-step deliverables, and pass proctored exams to earn verified credentials.
+                Traditional courses teach you syntax. Openbox throws you into active engineering &amp; growth pipelines. Watch modules till completion, ship step-by-step deliverables, and pass verification quizzes to earn verified credentials.
             </p>
 
-            <!-- Subpage Routing Buttons (Sheet Login Only) -->
+            <!-- Primary & Secondary Routing Buttons (Pure Sheet Auth) -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-2xl mx-auto mb-12 sm:mb-16">
                 <a id="hero-primary-cta" href="course.html"
                     class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white rounded-xl font-semibold shadow-xl shadow-blue-600/20 transition-all duration-200">
                     <span id="hero-primary-label" class="flex items-center gap-2 text-sm sm:text-base">Explore Courses &amp; Internships <i class="fa-solid fa-arrow-right text-xs"></i></span>
-                    <span id="hero-primary-sub" class="text-[10px] opacity-85 font-normal mt-0.5 tracking-wide">Watch-to-End Modules • Step Tasks • Proctored Exams</span>
+                    <span id="hero-primary-sub" class="text-[10px] opacity-85 font-normal mt-0.5 tracking-wide">Watch-to-End Modules • Step Tasks • Verified Certificates</span>
                 </a>
 
-                <a href="login.html"
-                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200">
+                <button type="button" onclick="openSheetAuthModal('login')"
+                    class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200 cursor-pointer">
                     <span class="flex items-center gap-2 text-sm sm:text-base"><i class="fa-solid fa-id-card text-blue-500 text-xs"></i> Student / Mentor Portal Login</span>
-                    <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Sign In or Create Account • Progress Synced</span>
-                </a>
+                    <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Email &amp; Password Login • Cloud Progress Sync</span>
+                </button>
             </div>
 
             <!-- Role Quick-Access Cards -->
@@ -274,23 +274,451 @@
                 <a href="course.html" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-blue-500/40 active:scale-[0.99] transition-all group">
                     <div class="text-[11px] font-bold text-blue-500 uppercase tracking-wider mb-1">01 / Student Portal</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-blue-500">Enrolled Tracks &amp; Sprints →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, finish step tasks, and pass proctored quizzes.</p>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Watch lectures, submit GitHub/Sheet deliverables, and claim verified certificates.</p>
                 </a>
 
-                <a href="login.html?role=mentor" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group">
+                <button type="button" onclick="openSheetAuthModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group cursor-pointer">
                     <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Studio</div>
-                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-emerald-500">Review &amp; Build Tracks →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student tasks, send remarks, and publish new modules.</p>
-                </a>
+                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-emerald-500">Review &amp; Send Remarks →</div>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student task submissions and send direct mentor feedback.</p>
+                </button>
 
-                <a href="login.html?role=admin" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group">
+                <button type="button" onclick="openSheetAuthModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group cursor-pointer">
                     <div class="text-[11px] font-bold text-amber-500 uppercase tracking-wider mb-1">03 / Admin Control</div>
-                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; Records →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles and manage live Google Sheet records.</p>
-                </a>
+                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; Roles →</div>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles and oversee live Google Sheet records.</p>
+                </button>
             </div>
         </div>
     </main>
 
+    <!-- Interactive 4-Stage Pipeline Journey Section -->
+    <section id="how-it-works" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
+                    How We Turn Students into <span class="text-blue-500">Engineers</span>
+                </h2>
+                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
+                    No artificial tutorial sandboxes. Click through our 4-stage pipeline below to see the exact environment you will ship work in.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Controllers -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <button type="button" onclick="switchTab(1)" id="step-btn-1" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-blue-600/10 border-blue-500/30 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <span id="step-num-1" class="heading-font text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">01</span>
+                            <div>
+                                <h4 class="text-[var(--foreground)] font-semibold text-base">Strict Vetting &amp; Onboarding</h4>
+                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Register your student profile and GitHub. Build real proof-of-work instead of passive video watching.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="switchTab(2)" id="step-btn-2" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <span id="step-num-2" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded">02</span>
+                            <div>
+                                <h4 class="text-[var(--foreground)] font-semibold text-base">Active Module &amp; Task Scoping</h4>
+                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Follow structured lectures, download official worksheets, and build practical deliverables.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="switchTab(3)" id="step-btn-3" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <span id="step-num-3" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded">03</span>
+                            <div>
+                                <h4 class="text-[var(--foreground)] font-semibold text-base">Mentor Code &amp; Deliverable Reviews</h4>
+                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Submit GitHub repositories or Google Sheets directly to mentors and receive actionable remarks.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="switchTab(4)" id="step-btn-4" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <span id="step-num-4" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded">04</span>
+                            <div>
+                                <h4 class="text-[var(--foreground)] font-semibold text-base">Verified Credential Issuance</h4>
+                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Pass the 75% verification quiz and download your high-resolution Openbox PNG certificate with credential ID.</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Right Terminal Visualizer -->
+                <div class="lg:col-span-7 bg-[#111115] border border-white/5 rounded-xl overflow-hidden shadow-2xl shadow-black/50">
+                    <div class="bg-[#16161c] px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/40"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/40"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/40"></span>
+                        </div>
+                        <div id="terminal-title" class="text-xs text-gray-500 font-mono tracking-tight">openbox-verify.sh</div>
+                        <div class="w-12"></div>
+                    </div>
+                    <div class="p-6 font-mono text-xs sm:text-sm min-h-[340px] flex flex-col justify-between text-left">
+                        <div id="terminal-content" class="space-y-4 leading-relaxed text-gray-300"></div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
+                            <span id="terminal-status">Pipeline Status: STANDBY</span>
+                            <span>UTF-8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cohort Paths Section -->
+    <section id="tracks" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
+                    One Community. <span class="text-blue-500">Two Paths to Growth.</span>
+                </h2>
+                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
+                    Start free with core foundational tasks, or unlock the full production engineering and analytics stack.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+                <!-- Card 1 -->
+                <div class="flex flex-col justify-between p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-[var(--card)]">
+                    <div>
+                        <div class="text-xs font-bold tracking-wider text-[var(--muted-text)] uppercase mb-2">The Foundation</div>
+                        <h3 class="heading-font text-2xl font-bold text-[var(--foreground)] mb-2">4-Week Task Sprint</h3>
+                        <p class="text-sm text-[var(--muted-text)] mb-6 leading-relaxed">Your entry point into real engineering and analytics workflows with structured weekly milestones.</p>
+                        <ul class="space-y-3 text-sm text-[var(--muted-text)] border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Curated Core Learning Materials &amp; MIT OCW Tracks</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> 4-Weeks of Scheduled Task-Based Milestones</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Peer Referral &amp; Student Community Access</li>
+                            <li class="flex items-center gap-2.5 opacity-40 line-through"><span>✗</span> Live Weekend Interactive Expert Panels</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-4">
+                            <span class="heading-font text-3xl font-bold text-[var(--foreground)]">₹0</span>
+                            <span class="text-xs text-[var(--muted-text)] font-medium ml-1">Open Access</span>
+                        </div>
+                        <a href="course.html" class="w-full inline-flex justify-center py-3 text-sm font-semibold text-[var(--foreground)] bg-[var(--muted-bg)] hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-white/10 rounded-xl transition-all">
+                            Open Sprint Catalog →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flex flex-col justify-between p-8 rounded-2xl border-2 border-blue-500/40 bg-[var(--card)] shadow-xl shadow-blue-600/5">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold tracking-wider text-emerald-500 uppercase mb-3">
+                            Unlocked in Testing Mode
+                        </div>
+                        <h3 class="heading-font text-2xl font-bold text-[var(--foreground)] mb-2">Full Accelerator Track</h3>
+                        <p class="text-sm text-[var(--muted-text)] mb-6 leading-relaxed">Build production-grade projects, get critical mentor remarks, and claim verified credentials.</p>
+                        <ul class="space-y-3 text-sm text-[var(--foreground)] border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> <strong>Verified Internship Certificate</strong> &amp; Credential ID</li>
+                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> Production Startup Module Assignments</li>
+                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> 1-on-1 Pull Request &amp; Deliverable Reviews</li>
+                            <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span> Profile Architecture (GitHub &amp; LinkedIn)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-4">
+                            <span class="heading-font text-3xl font-bold text-emerald-500">OPEN</span>
+                            <span class="text-xs text-[var(--muted-text)] font-medium ml-1">All Tracks Unlocked</span>
+                        </div>
+                        <a href="course.html" class="w-full inline-flex justify-center py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-lg shadow-blue-600/20 transition-all">
+                            Launch Learning Portal 🚀
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof of Work Showcase -->
+    <section id="proof" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
+                    Engineered by Our Interns
+                </h2>
+                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
+                    Real Code &amp; Real Analytics. No basic todo-list clones.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-3 shadow-sm">
+                    <div class="text-xs text-blue-500 font-mono">01 / Distributed Task Engine</div>
+                    <h4 class="text-[var(--foreground)] font-bold text-lg heading-font">Real-Time Sync Engine</h4>
+                    <p class="text-sm text-[var(--muted-text)]">Building a concurrent task manager with strict real-time room synchronization states.</p>
+                    <div class="text-xs text-[var(--muted-text)] font-mono">React • Node.js • Socket.io • MongoDB</div>
+                </div>
+
+                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-3 shadow-sm">
+                    <div class="text-xs text-blue-500 font-mono">02 / High-Throughput Checkout Pipeline</div>
+                    <h4 class="text-[var(--foreground)] font-bold text-lg heading-font">Secure Transaction Flow</h4>
+                    <p class="text-sm text-[var(--muted-text)]">Engineering a modular, secure transactional checkout route with strict database validation rules.</p>
+                    <div class="text-xs text-[var(--muted-text)] font-mono">Next.js • TypeScript • Stripe • Tailwind CSS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="py-16 sm:py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-3 tracking-tight">
+                    Hard Questions, Direct Answers
+                </h2>
+            </div>
+
+            <div class="space-y-5">
+                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
+                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">How do I earn my verified Openbox certificate?</h4>
+                    <p class="text-sm text-[var(--muted-text)]">Complete 100% of the video modules in your chosen track, submit all required practical assignments (GitHub repositories, Google Docs, or Sheets), and score at least 75% on the verification quiz.</p>
+                </div>
+                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
+                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">How does login and progress syncing work?</h4>
+                    <p class="text-sm text-[var(--muted-text)]">Create a student account with your full name, email, and password. Your account, completed modules, and task submissions sync directly with our Openbox Google Sheet database.</p>
+                </div>
+                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
+                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">Can I refer friends to join a specific course with me?</h4>
+                    <p class="text-sm text-[var(--muted-text)]">Yes. Inside the Learning Portal, click "Refer Friend" or the share icon on any course card to generate a direct referral link that opens that exact course workspace for your peer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-white/10 py-8 text-center text-xs text-[var(--muted-text)]">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Openbox Growth Partner • Built by Aviral Pathak</p>
+            <div class="flex items-center gap-5 font-semibold">
+                <a href="course.html" class="hover:text-blue-500">Courses &amp; Internships</a>
+                <a href="login.html" class="hover:text-blue-500">Portal Login</a>
+                <a href="https://wa.me/917020729200" target="_blank" rel="noopener noreferrer" class="text-emerald-500 hover:underline">WhatsApp Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SHEET LOGIN / REGISTER MODAL (No Google OAuth) -->
+    <div id="sheet-auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[var(--card)] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeSheetAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Openbox Sheet Authentication</span>
+            </div>
+            <h2 class="heading-font text-xl font-bold text-[var(--foreground)] mb-1">Portal Login &amp; Sign Up</h2>
+            <p class="text-xs text-[var(--muted-text)] mb-5">Sign in with your email and password, or register a new student profile.</p>
+
+            <!-- Login / Sign Up Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--muted-bg)] mb-5">
+                <button type="button" id="sheet-tab-login" onclick="switchSheetAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer">Login</button>
+                <button type="button" id="sheet-tab-register" onclick="switchSheetAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer">Student Sign Up</button>
+            </div>
+
+            <form onsubmit="submitSheetAuth(event)" class="space-y-3.5">
+                <div id="sheet-name-wrap" class="hidden">
+                    <label class="block text-xs font-semibold mb-1">Full Name (Printed on Certificate)</label>
+                    <input type="text" id="sheet-inp-name" placeholder="Aviral Pathak" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Email Address</label>
+                    <input type="email" id="sheet-inp-email" placeholder="you@example.com" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Password</label>
+                    <input type="password" id="sheet-inp-pass" placeholder="••••••••" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+                <div id="sheet-gh-wrap" class="hidden">
+                    <label class="block text-xs font-semibold mb-1">GitHub Profile URL (Optional)</label>
+                    <input type="url" id="sheet-inp-gh" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+
+                <button type="submit" id="sheet-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer transition">
+                    Login to Workspace
+                </button>
+                <p id="sheet-auth-msg" class="text-xs font-semibold text-center"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Support Widget -->
+    <a
+        href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20have%20a%20question%20about%20Openbox%20Growth%20Partner."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl shadow-xl shadow-emerald-600/30 transition-all duration-300 hover:scale-105"
+        title="Chat with Openbox Support on WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span class="text-xs font-extrabold tracking-wide hidden sm:inline">WhatsApp Help</span>
+    </a>
+
+    <script>
+        // Terminal Pipeline Tab Data
+        const tabData = {
+            1: {
+                title: "openbox-vetting_pipeline.sh",
+                status: "VETTING STATUS: IN_PROGRESS",
+                content: `
+                    <p class="text-gray-500">// Processing incoming candidate credentials...</p>
+                    <p class="text-blue-400">$ openbox parse --resume --github</p>
+                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2">
+                        <p class="text-white font-medium">[SYSTEM LOG]: Parsing applicant profile...</p>
+                        <p>↳ Student account synced to Openbox Sheet database.</p>
+                        <p class="text-green-400">✓ Approved: Ready for task-based sprint modules.</p>
+                    </div>
+                `
+            },
+            2: {
+                title: "allocate_startup_module.js",
+                status: "SCOPE STATUS: ALLOCATED",
+                content: `
+                    <p class="text-blue-400">$ git checkout -b openbox-feature/sprint-module-01</p>
+                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2">
+                        <p class="text-white font-medium">[SYSTEM SCOPE]: Curriculum &amp; Worksheets Loaded</p>
+                        <p>🚀 Target: Complete video lectures and practical deliverables.</p>
+                    </div>
+                `
+            },
+            3: {
+                title: "mentor_review_panel.py",
+                status: "REVIEW STATUS: MENTOR_REMARKS",
+                content: `
+                    <p class="text-blue-400">$ openbox mentor --review-deliverable --send-remark</p>
+                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2">
+                        <p class="text-emerald-400 font-medium">[MENTOR REMARK]: "Clean architecture and verified deliverable link. Approved!"</p>
+                    </div>
+                `
+            },
+            4: {
+                title: "production_deploy_stream.sh",
+                status: "DEPLOY STATUS: VERIFIED",
+                content: `
+                    <p class="text-blue-400">$ openbox-pipeline --issue-verified-certificate</p>
+                    <div class="p-3 bg-emerald-950/40 rounded border border-emerald-500/20 text-emerald-400 space-y-1 mt-2">
+                        <p class="font-bold">✓ CREDENTIAL ISSUED [OB-VERIFIED]</p>
+                        <p class="text-xs">High-resolution PNG certificate &amp; LinkedIn share caption ready.</p>
+                    </div>
+                `
+            }
+        };
+
+        function switchTab(id) {
+            document.getElementById("terminal-title").innerText = tabData[id].title;
+            document.getElementById("terminal-status").innerText = "Pipeline Status: " + tabData[id].status;
+            document.getElementById("terminal-content").innerHTML = tabData[id].content;
+            document.querySelectorAll(".tab-btn").forEach((btn, i) => {
+                const badge = document.getElementById(`step-num-${i + 1}`);
+                if (i + 1 === id) {
+                    btn.classList.add("bg-blue-600/10", "border-blue-500/30");
+                    btn.classList.remove("bg-[var(--card)]");
+                    badge.className = "heading-font text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20";
+                } else {
+                    btn.classList.remove("bg-blue-600/10", "border-blue-500/30");
+                    btn.classList.add("bg-[var(--card)]");
+                    badge.className = "heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded";
+                }
+            });
+        }
+
+        // Sheet Login / Register Modal Logic
+        let sheetAuthMode = "login";
+
+        function openSheetAuthModal(mode = "login") {
+            switchSheetAuthTab(mode);
+            document.getElementById("sheet-auth-msg").textContent = "";
+            document.getElementById("sheet-auth-modal").classList.remove("hidden");
+        }
+
+        function closeSheetAuthModal() {
+            document.getElementById("sheet-auth-modal").classList.add("hidden");
+        }
+
+        function switchSheetAuthTab(mode) {
+            sheetAuthMode = mode;
+            const isReg = mode === "register";
+            document.getElementById("sheet-name-wrap").classList.toggle("hidden", !isReg);
+            document.getElementById("sheet-gh-wrap").classList.toggle("hidden", !isReg);
+            document.getElementById("sheet-submit-btn").textContent = isReg ? "Create Student Account" : "Login to Workspace";
+            document.getElementById("sheet-tab-login").className = !isReg
+                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
+                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
+            document.getElementById("sheet-tab-register").className = isReg
+                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
+                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
+        }
+
+        async function submitSheetAuth(e) {
+            e.preventDefault();
+            const btn = document.getElementById("sheet-submit-btn");
+            const msg = document.getElementById("sheet-auth-msg");
+            btn.disabled = true;
+            btn.textContent = "Verifying with Google Sheet...";
+            msg.textContent = "";
+
+            const name = document.getElementById("sheet-inp-name").value.trim();
+            const email = document.getElementById("sheet-inp-email").value.trim();
+            const password = document.getElementById("sheet-inp-pass").value.trim();
+            const github = document.getElementById("sheet-inp-gh").value.trim();
+
+            if (sheetAuthMode === "register" && !name) {
+                msg.textContent = "Please enter your full name.";
+                msg.className = "text-xs font-semibold text-center text-red-400";
+                btn.disabled = false;
+                btn.textContent = "Create Student Account";
+                return;
+            }
+
+            try {
+                const res = await fetch(APPS_SCRIPT_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: sheetAuthMode, name, email, password, github })
+                });
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    currentUser = data.user;
+                    localStorage.setItem("openbox_user", JSON.stringify(data.user));
+                    localStorage.setItem("openbox_progress", JSON.stringify(data.completedLessons || {}));
+                    localStorage.setItem("openbox_approved", JSON.stringify(data.approvedCourses || []));
+                    localStorage.setItem("openbox_submissions", JSON.stringify(data.mySubmissions || []));
+
+                    closeSheetAuthModal();
+                    if (typeof syncNavbarAuth === "function") syncNavbarAuth();
+
+                    // Redirect by role from Google Sheet
+                    if (typeof isStaff === "function" && isStaff()) {
+                        window.location.href = "studio.html";
+                    } else {
+                        window.location.href = "course.html";
+                    }
+                } else {
+                    msg.textContent = data.message || "Invalid email or password.";
+                    msg.className = "text-xs font-semibold text-center text-red-400";
+                }
+            } catch (err) {
+                msg.textContent = "Connection error. Verify APPS_SCRIPT_URL in shared.js.";
+                msg.className = "text-xs font-semibold text-center text-red-400";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = sheetAuthMode === "register" ? "Create Student Account" : "Login to Workspace";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            switchTab(1);
+        });
+    </script>
 </body>
+
 </html>
