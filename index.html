@@ -115,7 +115,6 @@
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
         }
 
-        /* Hide scrollbar on horizontal mobile step pills */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -198,11 +197,11 @@
                         </button>
                     </div>
 
-                    <!-- Open Unified Login Modal -->
-                    <button id="header-login-btn" type="button" onclick="openAuthModal()"
+                    <!-- Sheet Portal Login Trigger -->
+                    <button id="header-login-btn" type="button" onclick="openSheetLoginModal('login')"
                         class="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-3.5 sm:px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300 shrink-0 cursor-pointer">
                         <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>Login</span>
+                        <span>Portal Login</span>
                     </button>
 
                     <button type="button" @click="mobileOpen = !mobileOpen" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] shrink-0">
@@ -214,7 +213,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Drawer (Touch-friendly 44px+ rows) -->
+            <!-- Mobile Drawer -->
             <div x-show="mobileOpen" x-cloak class="md:hidden px-4 pb-5 pt-2 flex flex-col gap-1.5 border-t border-slate-200 dark:border-white/10" @click.away="mobileOpen = false">
                 <a href="course.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
                     <span><i class="fa-solid fa-graduation-cap mr-2"></i> Learning Portal</span>
@@ -230,7 +229,7 @@
                 </a>
                 <a href="#how-it-works" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">How It Works</a>
                 <a href="#tracks" @click="mobileOpen = false" class="px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)]">Cohort Paths</a>
-                <button type="button" @click="mobileOpen = false" onclick="openAuthModal()" class="text-left px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)] cursor-pointer">Google / Student Login</button>
+                <button type="button" @click="mobileOpen = false" onclick="openSheetLoginModal('login')" class="text-left px-3 py-2.5 text-sm font-semibold text-[var(--muted-text)] cursor-pointer">Student / Mentor Login</button>
                 <button id="mobile-logout-btn" type="button" onclick="logoutUser()" class="hidden text-left px-3 py-2.5 text-xs font-bold text-red-400 uppercase tracking-widest cursor-pointer">Logout</button>
             </div>
         </header>
@@ -255,7 +254,7 @@
                 Traditional courses teach you syntax. Openbox throws you into active engineering &amp; growth pipelines. Watch modules till completion, ship step-by-step deliverables, and pass proctored exams to earn verified credentials.
             </p>
 
-            <!-- Subpage Routing Buttons -->
+            <!-- Subpage Routing Buttons (Sheet Login Only) -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-2xl mx-auto mb-12 sm:mb-16">
                 <a id="hero-primary-cta" href="course.html"
                     class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white rounded-xl font-semibold shadow-xl shadow-blue-600/20 transition-all duration-200">
@@ -263,10 +262,10 @@
                     <span id="hero-primary-sub" class="text-[10px] opacity-85 font-normal mt-0.5 tracking-wide">Watch-to-End Modules • Step Tasks • Proctored Exams</span>
                 </a>
 
-                <button type="button" onclick="openAuthModal()"
+                <button type="button" onclick="openSheetLoginModal('login')"
                     class="w-full sm:w-auto flex flex-col items-center justify-center px-6 sm:px-8 py-3.5 min-h-[54px] bg-[var(--muted-bg)] hover:bg-blue-600/10 active:scale-[0.99] text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200 cursor-pointer">
-                    <span class="flex items-center gap-2 text-sm sm:text-base"><i class="fa-brands fa-google text-blue-500 text-xs"></i> Continue with Google / Student ID</span>
-                    <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Password-Free Login &amp; Cloud Sync</span>
+                    <span class="flex items-center gap-2 text-sm sm:text-base"><i class="fa-solid fa-id-card text-blue-500 text-xs"></i> Student / Mentor Portal Login</span>
+                    <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Sign In or Create Account • Progress Synced</span>
                 </button>
             </div>
 
@@ -275,308 +274,158 @@
                 <a href="course.html" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-blue-500/40 active:scale-[0.99] transition-all group">
                     <div class="text-[11px] font-bold text-blue-500 uppercase tracking-wider mb-1">01 / Student Portal</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-blue-500">Enrolled Tracks &amp; Sprints →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, finish step tasks, and pass proctored quizzes.</p>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Auto-resume videos, submit deliverables, and claim verified certificates.</p>
                 </a>
 
-                <button type="button" onclick="openAuthModal(null, 'mentor')" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group text-left cursor-pointer">
-                    <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Access</div>
+                <button type="button" onclick="openSheetLoginModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 active:scale-[0.99] transition-all group cursor-pointer">
+                    <div class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider mb-1">02 / Mentor Studio</div>
                     <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-emerald-500">Review &amp; Build Tracks →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student deliverables, send remarks, and publish lessons.</p>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Approve student tasks, send remarks, and publish new modules.</p>
                 </button>
 
-                <button type="button" onclick="openAuthModal(null, 'admin')" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group text-left cursor-pointer">
+                <button type="button" onclick="openSheetLoginModal('login')" class="text-left p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-slate-200 dark:border-white/10 hover:border-amber-500/40 active:scale-[0.99] transition-all group cursor-pointer">
                     <div class="text-[11px] font-bold text-amber-500 uppercase tracking-wider mb-1">03 / Admin Control</div>
-                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; CMS →</div>
-                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles, manage tiers, and control live sheets.</p>
+                    <div class="heading-font text-base sm:text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500">Manage Users &amp; Records →</div>
+                    <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Assign Mentor/Admin roles and manage live Google Sheet records.</p>
                 </button>
             </div>
         </div>
     </main>
 
-    <!-- OPENBOX UNIFIED AUTH MODAL -->
-    <div id="openbox-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto" onclick="if(event.target === this) closeAuthModal()">
-        <div class="relative w-full max-w-md my-8 bg-[var(--card)] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl text-[var(--muted-text)]">
-
-            <!-- Close Button -->
-            <button type="button" onclick="closeAuthModal()" aria-label="Close login modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[var(--muted-bg)] hover:bg-blue-600/20 text-[var(--muted-text)] hover:text-[var(--foreground)] flex items-center justify-center transition cursor-pointer">
+    <!-- SHEET LOGIN / REGISTER MODAL -->
+    <div id="sheet-auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[var(--card)] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeSheetLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <!-- In-App Browser Warning -->
-            <div id="webview-warning" class="hidden mb-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs leading-relaxed">
-                <p class="font-extrabold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Opened Inside an App Browser</p>
-                <p>Google blocks Sign-In inside WhatsApp/Instagram browsers. Tap <strong>⋮</strong> or <strong>Share</strong> and choose <strong>"Open in Chrome / Safari"</strong>, or use <strong>Student Quick Access</strong> below.</p>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Openbox Sheet Authentication</span>
+            </div>
+            <h2 class="heading-font text-xl font-bold text-[var(--foreground)] mb-1">Access Your Workspace</h2>
+            <p class="text-xs text-[var(--muted-text)] mb-5">Sign in with your registered email &amp; password, or create a free student account.</p>
+
+            <!-- Login / Sign Up Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--muted-bg)] mb-5">
+                <button type="button" id="sheet-tab-login" onclick="switchSheetAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer">Login</button>
+                <button type="button" id="sheet-tab-register" onclick="switchSheetAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer">Student Sign Up</button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 mb-4 pr-8">
-                <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Openbox Unified Auth</span>
+            <form onsubmit="submitSheetLogin(event)" class="space-y-3.5">
+                <div id="sheet-name-wrap" class="hidden">
+                    <label class="block text-xs font-semibold mb-1">Full Name (Printed on Certificate)</label>
+                    <input type="text" id="sheet-inp-name" placeholder="Aviral Pathak" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
                 </div>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    <i class="fa-solid fa-shield-check mr-1"></i> Password-Free
-                </span>
-            </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Email Address</label>
+                    <input type="email" id="sheet-inp-email" placeholder="you@example.com" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Password</label>
+                    <input type="password" id="sheet-inp-pass" placeholder="••••••••" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
+                <div id="sheet-gh-wrap" class="hidden">
+                    <label class="block text-xs font-semibold mb-1">GitHub Profile URL (Optional)</label>
+                    <input type="url" id="sheet-inp-gh" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                </div>
 
-            <h2 id="auth-modal-title" class="heading-font text-2xl font-bold text-[var(--foreground)] mb-1">Welcome to Openbox</h2>
-            <p class="text-xs text-[var(--muted-text)] mb-6">
-                Sign in instantly with your Google account or enter your student details below—zero passwords required.
-            </p>
-
-            <!-- METHOD 1: MOBILE-SAFE FULL-PAGE REDIRECT SIGN IN WITH GOOGLE -->
-            <div class="mb-6">
-                <button
-                    type="button"
-                    id="btn-google-redirect"
-                    onclick="startMobileSafeGoogleLogin()"
-                    class="w-full py-3 px-4 rounded-full bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 border border-slate-300 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-3 cursor-pointer"
-                >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-                    </svg>
-                    <span>Continue with Google</span>
+                <button type="submit" id="sheet-submit-btn" class="w-full py-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer transition">
+                    Login to Workspace
                 </button>
-            </div>
-
-            <div class="relative flex py-2 items-center mb-6">
-                <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
-                <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-text)]">Or Student Quick Access</span>
-                <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
-            </div>
-
-            <!-- METHOD 2: INSTANT STUDENT QUICK ACCESS -->
-            <form onsubmit="handleInstantStudentLogin(event)" class="space-y-4">
-                <div>
-                    <label for="inp-name" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">Full Name (Printed on Certificate)</label>
-                    <input
-                        type="text"
-                        id="inp-name"
-                        name="name"
-                        autocomplete="name"
-                        placeholder="Aviral Pathak"
-                        required
-                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
-                    />
-                </div>
-
-                <div>
-                    <label for="inp-email" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">College or Personal Email</label>
-                    <input
-                        type="email"
-                        id="inp-email"
-                        name="email"
-                        autocomplete="email"
-                        placeholder="20261076@dmims.edu.in"
-                        required
-                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
-                    />
-                </div>
-
-                <div>
-                    <label for="inp-gh" class="block text-xs font-semibold mb-1 text-[var(--foreground)]">GitHub / LinkedIn URL (Optional)</label>
-                    <input
-                        type="url"
-                        id="inp-gh"
-                        name="github"
-                        autocomplete="url"
-                        placeholder="https://github.com/username"
-                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--muted-bg)] border border-slate-200 dark:border-white/10 text-[var(--foreground)] focus:outline-none focus:border-blue-500"
-                    />
-                </div>
-
-                <button type="submit" id="btn-instant-login" class="w-full py-3 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer transition flex items-center justify-center gap-2">
-                    <span>Enter Learning Workspace</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
+                <p id="sheet-auth-msg" class="text-xs font-semibold text-center"></p>
             </form>
-
-            <p id="auth-msg" class="mt-4 text-xs font-semibold text-center"></p>
-
-            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 text-[11px] text-[var(--muted-text)] flex items-center justify-between">
-                <span><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Zero-password authentication</span>
-                <a href="https://wa.me/917020729200?text=Hi%20Aviral,%20I%20need%20help%20accessing%20the%20Openbox%20portal." target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline font-semibold">WhatsApp Help</a>
-            </div>
         </div>
     </div>
 
     <script>
-        const GOOGLE_CLIENT_ID = "346521465461-cmjnljpddr5b128v9jheh3dl0t9dv0fu.apps.googleusercontent.com";
+        let sheetMode = "login";
 
-        function openAuthModal(courseSlug = null, requestedRole = null) {
-            if (courseSlug) {
-                sessionStorage.setItem("openbox_next_course", courseSlug);
-            }
-            if (requestedRole) {
-                sessionStorage.setItem("openbox_requested_role", requestedRole);
-            }
-            const titleEl = document.getElementById("auth-modal-title");
-            if (titleEl) {
-                titleEl.textContent = requestedRole === "admin"
-                    ? "Admin Sign-In — Openbox"
-                    : requestedRole === "mentor"
-                        ? "Mentor Sign-In — Openbox"
-                        : "Welcome to Openbox";
-            }
-            const modal = document.getElementById("openbox-auth-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
+        function openSheetLoginModal(mode = "login") {
+            switchSheetAuthTab(mode);
+            document.getElementById("sheet-auth-msg").textContent = "";
+            document.getElementById("sheet-auth-modal").classList.remove("hidden");
         }
 
-        function closeAuthModal() {
-            const modal = document.getElementById("openbox-auth-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            document.body.style.overflow = "";
+        // Alias in case any other button calls openAuthModal()
+        function openAuthModal(mode = "login") {
+            openSheetLoginModal(mode);
         }
 
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeAuthModal();
-        });
-
-        // Detect WhatsApp / Instagram / LinkedIn in-app WebViews where Google blocks OAuth
-        (function detectInAppBrowser() {
-            const ua = navigator.userAgent || "";
-            if (/FBAN|FBAV|Instagram|WhatsApp|LinkedInApp|wv\)/i.test(ua)) {
-                const warn = document.getElementById("webview-warning");
-                if (warn) warn.classList.remove("hidden");
-            }
-        })();
-
-        function completeSessionAndRedirect(data) {
-            if (typeof hydrateUserSession === "function") {
-                hydrateUserSession(data);
-            } else {
-                window.currentUser = data.user;
-                localStorage.setItem("openbox_user", JSON.stringify(data.user));
-                localStorage.setItem("openbox_progress", JSON.stringify(data.completedLessons || {}));
-                localStorage.setItem("openbox_video_watch", JSON.stringify(data.videoWatch || {}));
-                localStorage.setItem("openbox_enrolled", JSON.stringify(data.enrolledCourses || []));
-                localStorage.setItem("openbox_approved", JSON.stringify(data.approvedCourses || []));
-                localStorage.setItem("openbox_submissions", JSON.stringify(data.mySubmissions || []));
-            }
-
-            if (data.quizResults) {
-                localStorage.setItem("openbox_quiz_results", JSON.stringify(data.quizResults));
-            }
-
-            const requestedRole = sessionStorage.getItem("openbox_requested_role");
-            sessionStorage.removeItem("openbox_requested_role");
-
-            if ((typeof isStaff === "function" && isStaff()) || requestedRole === "admin" || requestedRole === "mentor") {
-                window.location.href = "studio.html";
-            } else {
-                const nextCourse = sessionStorage.getItem("openbox_next_course") || new URLSearchParams(window.location.search).get("course");
-                sessionStorage.removeItem("openbox_next_course");
-                window.location.href = nextCourse
-                    ? `course.html?course=${encodeURIComponent(nextCourse)}`
-                    : "course.html";
-            }
+        function closeSheetLoginModal() {
+            document.getElementById("sheet-auth-modal").classList.add("hidden");
         }
 
-        // Mobile-Safe Full-Page Redirect OAuth (Zero popups, works on iOS Safari & Android Chrome)
-        function startMobileSafeGoogleLogin() {
-            const params = new URLSearchParams(window.location.search);
-            const nextCourse = params.get("course");
-            if (nextCourse) sessionStorage.setItem("openbox_next_course", nextCourse);
-
-            const cleanPath = window.location.pathname.replace(/index\.html$/, "");
-            const redirectUri = window.location.origin + cleanPath;
-            const nonce = Math.random().toString(36).substring(2) + Date.now();
-            const oauthUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-            oauthUrl.searchParams.set("client_id", GOOGLE_CLIENT_ID);
-            oauthUrl.searchParams.set("redirect_uri", redirectUri);
-            oauthUrl.searchParams.set("response_type", "id_token");
-            oauthUrl.searchParams.set("scope", "openid email profile");
-            oauthUrl.searchParams.set("nonce", nonce);
-            oauthUrl.searchParams.set("prompt", "select_account");
-
-            window.location.href = oauthUrl.toString();
+        function switchSheetAuthTab(mode) {
+            sheetMode = mode;
+            const isReg = mode === "register";
+            document.getElementById("sheet-name-wrap").classList.toggle("hidden", !isReg);
+            document.getElementById("sheet-gh-wrap").classList.toggle("hidden", !isReg);
+            document.getElementById("sheet-submit-btn").textContent = isReg ? "Create Student Account" : "Login to Workspace";
+            document.getElementById("sheet-tab-login").className = !isReg
+                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
+                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
+            document.getElementById("sheet-tab-register").className = isReg
+                ? "py-2 rounded-lg text-xs font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer"
+                : "py-2 rounded-lg text-xs font-bold text-[var(--muted-text)] cursor-pointer";
         }
 
-        // Automatically process #id_token=... when Google redirects back to index.html
-        async function processGoogleRedirectCallback() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get("login") === "1" || params.get("auth") === "1") {
-                openAuthModal(params.get("course"), params.get("role"));
-            }
-
-            if (!window.location.hash || !window.location.hash.includes("id_token=")) return;
-
-            openAuthModal();
-            const hashParams = new URLSearchParams(window.location.hash.substring(1));
-            const idToken = hashParams.get("id_token");
-            window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
-
-            if (!idToken) return;
-
-            const msg = document.getElementById("auth-msg");
-            const gBtn = document.getElementById("btn-google-redirect");
-            if (gBtn) gBtn.disabled = true;
-            msg.textContent = "Verifying Google account & restoring progress...";
-            msg.className = "mt-4 text-xs font-semibold text-center text-blue-400";
-
-            try {
-                const data = await postToOpenboxApi({
-                    action: "google_signin",
-                    credential: idToken
-                });
-
-                if (data.status === "success") {
-                    completeSessionAndRedirect(data);
-                } else {
-                    msg.textContent = data.message || "Google Sign-In failed.";
-                    msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
-                }
-            } catch (err) {
-                msg.textContent = err.message || "Connection error.";
-                msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
-            } finally {
-                if (gBtn) gBtn.disabled = false;
-            }
-        }
-
-        // Handler 2: Instant Student Access
-        async function handleInstantStudentLogin(e) {
+        async function submitSheetLogin(e) {
             e.preventDefault();
-            const btn = document.getElementById("btn-instant-login");
-            const msg = document.getElementById("auth-msg");
-
-            const name = document.getElementById("inp-name").value.trim();
-            const email = document.getElementById("inp-email").value.trim();
-            const github = document.getElementById("inp-gh").value.trim();
-
+            const btn = document.getElementById("sheet-submit-btn");
+            const msg = document.getElementById("sheet-auth-msg");
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Loading Workspace...</span>`;
+            btn.textContent = "Verifying with Google Sheet...";
             msg.textContent = "";
 
+            const name = document.getElementById("sheet-inp-name").value.trim();
+            const email = document.getElementById("sheet-inp-email").value.trim();
+            const password = document.getElementById("sheet-inp-pass").value.trim();
+            const github = document.getElementById("sheet-inp-gh").value.trim();
+
+            if (sheetMode === "register" && !name) {
+                msg.textContent = "Please enter your full name.";
+                msg.className = "text-xs font-semibold text-center text-red-400";
+                btn.disabled = false;
+                btn.textContent = "Create Student Account";
+                return;
+            }
+
             try {
-                const data = await postToOpenboxApi({
-                    action: "instant_signin",
-                    name: name,
-                    email: email,
-                    github: github
+                const res = await fetch(APPS_SCRIPT_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: sheetMode, name, email, password, github })
                 });
+                const data = await res.json();
 
                 if (data.status === "success") {
-                    completeSessionAndRedirect(data);
+                    currentUser = data.user;
+                    localStorage.setItem("openbox_user", JSON.stringify(data.user));
+                    localStorage.setItem("openbox_progress", JSON.stringify(data.completedLessons || {}));
+                    localStorage.setItem("openbox_approved", JSON.stringify(data.approvedCourses || []));
+                    localStorage.setItem("openbox_submissions", JSON.stringify(data.mySubmissions || []));
+
+                    closeSheetLoginModal();
+                    if (typeof syncNavbarAuth === "function") syncNavbarAuth();
+
+                    // Route based on Sheet Role
+                    if (typeof isStaff === "function" && isStaff()) {
+                        window.location.href = "studio.html";
+                    } else {
+                        window.location.href = "course.html";
+                    }
                 } else {
-                    msg.textContent = data.message || "Could not sign in.";
-                    msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+                    msg.textContent = data.message || "Invalid email or password.";
+                    msg.className = "text-xs font-semibold text-center text-red-400";
                 }
             } catch (err) {
-                msg.textContent = err.message || "Connection error.";
-                msg.className = "mt-4 text-xs font-semibold text-center text-red-400";
+                msg.textContent = "Connection error. Verify APPS_SCRIPT_URL in shared.js.";
+                msg.className = "text-xs font-semibold text-center text-red-400";
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<span>Enter Learning Workspace</span> <i class="fa-solid fa-arrow-right"></i>`;
+                btn.textContent = sheetMode === "register" ? "Create Student Account" : "Login to Workspace";
             }
         }
-
-        document.addEventListener("DOMContentLoaded", processGoogleRedirectCallback);
     </script>
 </body>
 
